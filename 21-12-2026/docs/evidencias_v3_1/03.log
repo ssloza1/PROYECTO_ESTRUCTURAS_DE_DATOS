@@ -1,0 +1,142 @@
+bin/asistencia ev/03.txt
+Entradas
+1
+2
+1700000035
+
+
+Cuenca
+
+
+3
+1700000035
+s
+3
+1700000027
+s
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Actualizar datos del docente · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Cédula del docente a actualizar: ------------------------------------------------------------------
+  Docente  : Fernando Solis
+  Cédula   : 1700000035
+  Carné    : L00401234
+  Correo   : fsolis1@espe.edu.ec
+  Teléfono : 0991234567
+  Dirección: Quito
+  Estado   : ACTIVO
+  El docente aún no tiene NRC asignados.
+  Presione Enter para conservar cada dato. La cédula y el correo no cambian.
+  Nombres [Fernando]:   Apellidos [Solis]:   Dirección [Quito]:   Teléfono [0991234567]:   Carné [L00401234] (Enter conserva): L0040  Docente actualizado.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Eliminar o desactivar docente · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Cédula del docente a eliminar: ------------------------------------------------------------------
+  Docente  : Fernando Solis
+  Cédula   : 1700000035
+  Carné    : L00401234
+  Correo   : fsolis1@espe.edu.ec
+  Teléfono : 0991234567
+  Dirección: Cuenca
+  Estado   : ACTIVO
+  El docente aún no tiene NRC asignados.
+  Si tiene asignaciones o asistencias, se desactivará para conservar su historial.
+  ¿Desea continuar? (s/n, 0 para volver):   Docente eliminado correctamente.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Eliminar o desactivar docente · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Cédula del docente a eliminar: ------------------------------------------------------------------
+  Docente  : Fernando Solis
+  Cédula   : 1700000027
+  Carné    : L00401245
+  Correo   : fsolis@espe.edu.ec
+  Teléfono : 0987654321
+  Dirección: Puembo
+  Estado   : ACTIVO
+  NRC asignados:
+   NRC   Materia             Aula Días          Franja      Estado
+   -----------------------------------------------------------------------------
+   32500 Estructura de Datos G404 Lun, Mié, Vie 07:00-09:00 Vigente desde
+                                                            20/12/2026
+  Franjas por día:  Lun: 1  Mar: 0  Mié: 1  Jue: 0  Vie: 1  (máximo 3 por día)
+  Si tiene asignaciones o asistencias, se desactivará para conservar su historial.
+  ¿Desea continuar? (s/n, 0 para volver):   Fernando Solis quedó inactivo para conservar su historial. NRC vigentes: 1.
+      Asistencias: 0.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/03.txt. Hasta luego.

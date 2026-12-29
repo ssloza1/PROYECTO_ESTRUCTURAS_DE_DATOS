@@ -1,0 +1,84 @@
+bin/asistencia ev/04.txt
+Entradas
+1
+4
+5
+Estructura de Datos
+Estructura de Datos
+123
+POO
+Fundamentos de Programación
+Redes
+s
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:18 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Generar NRC · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Siguiente código: 32500. Códigos disponibles: 67500.
+  Cantidad de NRC (1-50, 0 para volver):   Nombre de la materia 1:   Nombre de la materia 2:   Nombre de la materia 3:   Use de 2 a 80 caracteres con letras; los números solo al final y separados por un espacio (ej. Programación 2).
+  Nombre de la materia 3:   Nombre de la materia 4:   Nombre de la materia 5:   NRC por generar: 5 a partir del código 32500:
+   - Estructura de Datos
+   - Estructura de Datos
+   - POO
+   - Fundamentos de Programación
+   - Redes
+  ¿Desea generar los NRC? (s/n, 0 para volver):   NRC generados: 5
+   32500  Estructura de Datos  (Disponible)
+   32501  Estructura de Datos  (Disponible)
+   32502  POO  (Disponible)
+   32503  Fundamentos de Programación  (Disponible)
+   32504  Redes  (Disponible)
+   Siguiente código: 32505
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:18 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/04.txt. Hasta luego.

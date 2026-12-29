@@ -1,0 +1,41 @@
+bin/asistencia ev/14salir.txt
+Entradas
+1
+1
+1700000050
+salir
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+========== REGISTRAR DOCENTE ==========
+  0 o cancelar: volver. Salir: guardar y cerrar.
+
+DATOS PERSONALES
+Cédula: Nombres: 
+  Datos guardados en ev/14salir.txt. Hasta luego.

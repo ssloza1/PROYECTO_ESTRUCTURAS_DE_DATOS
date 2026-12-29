@@ -1,0 +1,238 @@
+@startuml Diagrama_Clases_U2_Corregido
+' Sistema de Control de Asistencia Docente - Allauca / Loza - Segunda unidad
+' Actualizado con las correcciones E01-E20 (18/12/2026). Siguen siendo las DIEZ clases.
+' Exactamente las DIEZ clases principales del UML. Los indices (hash, B+), el
+' Merge Sort, la busqueda binaria y el grafo son metodos y funciones auxiliares
+' (namespaces ordenamiento, mapa) que trabajan con vectores de posiciones: no son clases.
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Persona {
+  # cedula : std::string
+  # nombre : std::string
+  # apellidos : std::string
+  {field} # direccion : std::string  [obligatoria en altas nuevas (E15); vacia solo en registros antiguos]
+  {field} # telefono : std::string   [obligatorio en altas nuevas (E15)]
+  + {abstract} validarCedula() : bool
+  + validarNombre() : bool
+  + validarApellidos() : bool
+}
+
+class Docente {
+  {field} - idCarnet : std::string [obligatorio en altas nuevas (E15); "Sin asignar" solo se muestra (E07)]
+  - email : std::string
+  - activo : bool
+  + validarEmail() : bool
+  + generarCorreoInstitucional() : std::string
+  + validarCedula() : bool
+  + prefijosCorreo() : std::vector<std::string>  [E08: candidatos en orden]
+  + prefijoCorreo() : std::string
+  + asignarCorreoInstitucional(prefijo, sufijo) : void  [E08]
+}
+
+class NRC {
+  - nrc : int  {32500.. 99999, automatico}
+  - nombreMateria : std::string
+  - aula : std::string  [vacia si disponible]
+  - diasClase : std::vector<int>  [vacio si disponible]
+  - docente : Docente*  [0..1]
+  - franjaHoraria : FranjaHoraria*  [0..1]
+  - fechaAsignacion : std::optional<Fecha>
+  - histCedula, histMateria, histAula : std::vector<std::string>  [historial]
+  - histDias : std::vector<std::vector<int>>  [historial]
+  - histIdFranja : std::vector<int>  [historial]
+  - histHoraInicio, histHoraFin : std::vector<Tiempo>  [historial]
+  - histDesde : std::vector<std::optional<Fecha>>  [historial]
+  - histHasta : std::vector<Fecha>  [historial]
+  + {static} NRC_INICIAL : int = 32500
+  + {static} ASIGNACION_VIGENTE : int = -1
+  + {static} SIN_ASIGNACION : int = -2
+  + estaDisponible() : bool
+  + liberar() : void
+  + vigenteEn(fecha : Fecha) : bool  [no retroactiva]
+  + terminarAsignacion(hasta, cedula, inicio, fin, idFranja) : void
+  + agregarAsignacionHistorica(...) : void
+  + quitarUltimaAsignacionHistorica() : void
+  + asignacionEn(fecha : Fecha) : int
+  + getFinUltimaAsignacion() : std::optional<Fecha>
+  + getNumeroAsignacionesHistoricas() : int
+}
+
+class FranjaHoraria {
+  {field} - idFranja : int  {1..4 asignables (E12); 5..7 solo historial}
+  - horaInicio : Tiempo
+  - horaFin : Tiempo
+  - toleranciaMinutos : int = 10
+  - activo : bool
+  - fechas : std::vector<Fecha>
+  + validarVentanaEntrada(hora : Tiempo) : bool
+  + validarVentanaSalida(hora : Tiempo) : bool
+  + seSuperponeCon(otra : FranjaHoraria) : bool
+  + {static} NUM_FRANJAS_ASIGNABLES : int = 4
+  + {static} esFranjaAsignable(idFranja : int) : bool
+}
+
+class Fecha {
+  - dia : int
+  - mes : int
+  - anio : int
+  - franjaHorarias : std::vector<FranjaHoraria*>
+  + diaSemana() : int
+  + esFinDeSemana() : bool
+  + esFeriado(nombre, original, base) : bool
+  + esLaborable() : bool
+  + motivoNoLaborable() : std::string
+  + {static} feriadosEntre(desde, hasta) : std::vector<Fecha>
+  + {static} anioCubierto(anio : int) : bool
+  + {static} cargarCalendario(ruta) : bool
+  + {static} domingoPascua(anio : int) : Fecha
+  + siguienteDiaHabil() : std::optional<Fecha>
+}
+
+class Tiempo {
+  - hora : int
+  - minuto : int
+  - segundo : int
+  + aSegundos() : int
+}
+
+class RegistroAsistencia {
+  - fecha : Fecha
+  - horaLogueo : std::optional<Tiempo>
+  - horaSalida : std::optional<Tiempo>
+  - estado : bool
+  - docente : Docente*  [quien marco]
+  - nrc : NRC*
+  - cedulaDocente : std::string  [historico]
+  - codigoNRC : int  [historico]
+  - materia : std::string  [historico]
+  - aula : std::string  [historico]
+  - horaInicioClase : std::optional<Tiempo>  [historico]
+  - horaFinClase : std::optional<Tiempo>  [historico]
+  + marcarEntrada(hora : Tiempo) : bool
+  + marcarSalida(hora : Tiempo) : bool
+  + mismaClave(cedula, codigoNRC, fecha) : bool
+}
+
+class "Nodo<T>" as Nodo {
+  - docente : T
+  - siguiente : Nodo<T>*
+  - anterior : Nodo<T>*
+}
+
+class "ListaDoble<T>" as ListaDoble {
+  - cabeza : Nodo<T>*
+  - cola : Nodo<T>*
+  - tamano : int
+  + insertar(dato : T) : void
+  + eliminar(dato : T) : bool
+  + buscar(dato : T) : Nodo<T>*
+  + imprimir() : void
+  + mostrarRecursivo(actual : Nodo<T>*) : void
+}
+
+class InterfazConsola {
+  - listaDocentes : ListaDoble<Docente>
+  - listaNRC : ListaDoble<NRC>
+  - listaFranjas : ListaDoble<FranjaHoraria>
+  - listaAsistencia : ListaDoble<RegistroAsistencia>
+  - siguienteCodigoNRC : int
+  - hashCabeza, hashSiguiente : std::vector<int>
+  - hashRefs : std::vector<Docente*>
+  - bpRefs : std::vector<const RegistroAsistencia*>
+  - bpEsHoja : std::vector<char>
+  - bpClaves, bpHijos : std::vector<std::vector<int>>
+  - bpSiguiente : std::vector<int>
+  - bpRaiz, bpAltura : int
+  - anchoConsola : int  [E19: 0 = detectar]
+  - archivoProtegido : bool  [carga parcial: no reescribir el original]
+  - rutaGuardado : std::string  [ruta normal o <nombre>_recuperado]
+  - lineasConProblema : int
+  + mostrarMenu() : void
+  + ejecutar() : void
+  + solicitarIngreso() : void
+  + solicitarSalida() : void
+  + solicitarRegistroDocente() : void
+  + solicitarActualizarDocente() : void
+  + solicitarEliminacionDocente() : void
+  + solicitarConsultaDocente() : void
+  + solicitarRegistroNRC() : void  [generar NRC]
+  + solicitarAsignacionNRC() : void
+  + solicitarLiberacionNRC() : void
+  + solicitarRegistroFranjaHoraria() : void
+  + consultarAsistenciaPorFecha(fecha : Fecha) : void
+  + generarNRC(materias) : Resultado
+  + asignarDocenteNRC(cedula, codigo, dias, idFranja, aula) : Resultado  [E13: aula del catalogo obligatoria]
+  + validarAsignacion(cedula, codigo, dias, idFranja, aula) : std::string  [E13]
+  + liberarNRC(cedula, codigo) : Resultado
+  + clasesProgramadasEn(fecha, asignaciones) : vector<const NRC*>
+  + historialAsignaciones(codigoNRC) : std::string
+  + registrarMarcacion(cedula, codigo, tipo, fecha, hora) : Resultado
+  + buscarDocenteHash(cedula) : const Docente*
+  + buscarClasesPorHorario(fecha, hora, programadas, reales) : void
+  + construirIndiceBPlus() : void
+  + consultarAsistenciasBPlus(desde, hasta, materia) : vector
+  + docentesOrdenados(porApellidos) : vector
+  + registrarDocente(cedula, nombre, apellidos, direccion, telefono, idCarnet) : Resultado  [E15]
+  + correoPropuesto(nombre, apellidos) : std::string  [E08/E15]
+  + describirArbolBPlus() : std::string  [E19]
+  + setAnchoConsola(columnas : int) : void  [E19]
+  + archivoOriginalProtegido() : bool
+  + getRutaGuardado() : std::string
+  - buscarDocentePorCedula(cedula) : Docente*
+  - buscarNRC(codigo : int) : NRC*
+  - asignarNRC(cedula, codigoNRC) : bool
+  - validarConflictoHorario(cedula, codigoNRC) : bool
+  - inicioDeNuevaAsignacion(n : NRC) : Fecha
+  - conflictoEnFechasConcretas(cedula, candidato, inicio) : std::string
+  - buscarRegistroAsistencia(cedula, codigoNRC, fecha) : RegistroAsistencia*
+  - decidirCorreo(nuevo, prefijo, sufijo) : Resultado  [E08]
+  - altaDocente(d : Docente) : Resultado
+  - registrarDocenteHeredado(cedula, nombre, apellidos) : Resultado  [solo lectura de archivos]
+  - registrarNRC(codigo, materia, aula, dias, idFranja, cedula) : Resultado  [solo lectura de archivos]
+  - validarAsignacionInterna(..., aulaHeredada : bool) : std::string
+  - asignarInterno(..., aulaHeredada : bool) : Resultado
+  - protegerArchivoOriginal() : void
+  - leerOpcion(indicacion, maximo) : int  [E01/E02]
+  - mostrarFichaResumida(d : Docente) : void  [E14]
+  - estadoAsignacionTexto(n : NRC) : std::string  [E03]
+  - seleccionarAula(cedula, codigo, dias, idFranja) : std::string  [E13]
+  - ocupacionAula(aula, cedula, codigo, dias, idFranja) : std::string  [E13]
+  - anchoActual() : int  [E19]
+}
+
+Persona <|-- Docente
+ListaDoble "1" *-- "0..*" Nodo : nodos
+InterfazConsola "1" *-- "4" ListaDoble : listas (unica fuente de datos)
+
+Docente "0..1 docente vigente" -- "0..*" NRC : imparte >
+note on link
+  {restriccion} un docente imparte como maximo
+  TRES franjas por dia de la semana (tres NRC
+  distintos). No hay maximo semanal.
+end note
+NRC "0..*" --> "0..1" FranjaHoraria : franja vigente
+NRC *-- "0..1" Fecha : fechaAsignacion
+NRC *-- "0..*" Fecha : histDesde / histHasta
+NRC *-- "0..*" Tiempo : histHoraInicio / histHoraFin
+note bottom of NRC
+  Historial en vectores paralelos (sin clases ni struct):
+  la posicion k es la asignacion terminada k. Periodos
+  [desde, hasta] inclusive y sin superposicion.
+end note
+FranjaHoraria "0..*" -- "0..*" Fecha : fechas con marcaciones
+FranjaHoraria *-- "2" Tiempo
+
+RegistroAsistencia "0..*" --> "1" Docente : <<historica>> quien marco
+RegistroAsistencia "0..*" --> "1" NRC : <<historica>> codigo marcado
+RegistroAsistencia *-- "1" Fecha
+RegistroAsistencia *-- "0..4" Tiempo : marcaciones y horario historico
+
+note "Funciones auxiliares (no son clases):\nvalidacion::esOpcionMenu, esCantidadNRC, esNombreMateria,\nnormalizarMateria, normalizarNombrePropio, contarCaracteres\nconsola::procesarEntradaInteractiva (CAMPO_LIBRE, CAMPO_DIGITOS, CAMPO_NOMBRE)\nmapa::aulas (G404, G405, G406, G407, Laboratorio 1), ubicaciones,\ndijkstra, rutaAlternativa, sumaDeTramos, rutaUsaArista" as N_AUX
+
+note right of RegistroAsistencia
+  Las asociaciones historicas NO dependen del docente
+  vigente del NRC: al liberar y reasignar un NRC las
+  marcaciones anteriores conservan su docente y horario.
+end note
+@enduml

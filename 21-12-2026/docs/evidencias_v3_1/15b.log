@@ -1,0 +1,18 @@
+bin/asistencia ev/15b.txt
+Entradas
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/15b.txt. Hasta luego.

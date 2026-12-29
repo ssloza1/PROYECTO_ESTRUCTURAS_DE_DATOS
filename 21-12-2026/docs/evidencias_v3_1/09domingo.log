@@ -1,0 +1,52 @@
+bin/reloj ev/09domingo.txt 20 70000
+Entradas
+2
+1
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 07:00:00 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia
+------------------------------------------------------------------
+   1. Registrar entrada
+   2. Registrar salida
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Registrar entrada · 0 o cancelar: volver. Salir: guardar y cerrar.
+  El domingo 20/12/2026 es fin de semana. No hay clases. Puede seguir haciendo consultas.
+
+------------------------------------------------------------------
+   Asistencia
+------------------------------------------------------------------
+   1. Registrar entrada
+   2. Registrar salida
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 07:00:00 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/09domingo.txt. Hasta luego.

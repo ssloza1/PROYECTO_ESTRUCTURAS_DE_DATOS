@@ -1,0 +1,10 @@
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/bcm
+[ 89%] Building CXX object CMakeFiles/pruebas.dir/tests/test_unidad2.cpp.o
+[ 93%] Building CXX object CMakeFiles/pruebas.dir/tests/test_correcciones_e01_e20.cpp.o
+[ 96%] Building CXX object CMakeFiles/pruebas.dir/tests/test_auditoria_independiente.cpp.o
+[100%] Linking CXX executable pruebas
+[100%] Built target pruebas
+advertencias/errores: 0
+==== RESUMEN: 175 pruebas aprobadas, 0 fallidas, 3507 comprobaciones ====

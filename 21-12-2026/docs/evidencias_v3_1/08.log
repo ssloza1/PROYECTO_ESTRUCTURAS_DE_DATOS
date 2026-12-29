@@ -1,0 +1,198 @@
+bin/asistencia ev/08.txt
+Entradas
+1
+6
+1700000027
+32500
+s
+5
+1700000035
+32500
+5
+3
+4
+s
+0
+3
+4
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Liberar NRC · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Cédula del docente: ------------------------------------------------------------------
+  Docente : Fernando Solis
+  Cédula  : 1700000027
+  Correo  : fsolis@espe.edu.ec
+  Estado  : ACTIVO
+
+  NRC asignados:
+   NRC   Materia             Días          Franja      Aula Estado
+   -----------------------------------------------------------------------------
+   32500 Estructura de Datos Lun, Mié, Vie 07:00-09:00 G404 Vigente desde
+                                                            20/12/2026
+  NRC a liberar:   Se conservarán las marcaciones de Fernando Solis.
+  ¿Desea liberar el NRC 32500? (s/n, 0 para volver):   NRC 32500 (Estructura de Datos) liberado. Horario liberado: Lun, Mié, Vie
+      07:00-09:00 de Fernando Solis. Su asignación (del 20/12/2026 al
+      20/12/2026) queda en el historial. No tenía marcaciones registradas.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Asignar un NRC · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Cédula del docente: ------------------------------------------------------------------
+  Docente : Fernando Solis
+  Cédula  : 1700000035
+  Correo  : fsolis1@espe.edu.ec
+  Estado  : ACTIVO
+
+  El docente aún no tiene NRC asignados.
+
+  NRC existentes:
+   NRC    Materia                      Estado
+   ----------------------------------------------
+   32500  Estructura de Datos          Disponible
+   32501  Estructura de Datos          Disponible
+   32502  POO                          Disponible
+   32503  Fundamentos de Programación  Disponible
+   32504  Redes                        Disponible
+  Elija un NRC disponible:   Franjas por día de Fernando Solis:
+     Lun 0/3  Mar 0/3  Mié 0/3  Jue 0/3  Vie 0/3
+  Días de clase: 1. Lunes  2. Martes  3. Miércoles  4. Jueves  5. Viernes
+  Elija los días separados por comas (ej. 1,3,5):   Franjas para los días elegidos:
+   1. 07:00-09:00  Disponible
+   2. 09:00-11:00  Disponible
+   3. 11:00-13:00  Disponible
+   4. 13:00-15:00  Disponible
+  Franja para todos los días (1-4, 0 para volver, 9 para salir): 
+========== AULAS DISPONIBLES ==========
+
+1. G404
+2. G405
+3. G406
+4. G407
+5. Laboratorio 1
+0. Volver
+   9. Guardar y salir del sistema
+Seleccione un aula: 
+  Resumen: NRC 32500 (Estructura de Datos)
+           Docente: Fernando Solis
+           Viernes · 11:00-13:00 · aula G407
+  ¿Confirma la asignación? (s/n, 0 para volver):   NRC 32500 (Estructura de Datos) asignado a Fernando Solis: Vie 11:00-13:00,
+      aula G407. Empieza el 21/12/2026, porque el NRC tuvo otro periodo de
+      asignación hasta el 20/12/2026.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Listados
+------------------------------------------------------------------
+   1. Todos los docentes
+   2. Docentes por apellido
+   3. Docentes por cédula
+   4. NRC disponibles y ocupados
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  NRC registrados (5) - siguiente código 32505
+  NRC   Materia           Estado            Docente        Días Franja      Aula
+  ------------------------------------------------------------------------------
+  32500 Estructura de     Programada desde  Fernando Solis Vie  11:00-13:00 G407
+        Datos             21/12/2026                                        
+  32501 Estructura de     Disponible        -              -    -           -
+        Datos                                                               
+  32502 POO               Disponible        -              -    -           -
+  32503 Fundamentos de    Disponible        -              -    -           -
+        Programación                                                        
+  32504 Redes             Disponible        -              -    -           -
+
+  Historial de asignaciones (los periodos cerrados incluyen su último día)
+   NRC 32500 - Estructura de Datos:
+      Periodo 1 · 20/12/2026 al 20/12/2026 (cerrado, incluye el último día)
+         Docente: Fernando Solis (1700000027) · Aula: G404
+         Clase:   Estructura de Datos · Lun, Mié, Vie 07:00-09:00
+      Periodo 2 · Programada desde 21/12/2026 (reservada: aún no se puede marcar)
+         Docente: Fernando Solis (1700000035) · Aula: G407
+         Clase:   Estructura de Datos · Vie 11:00-13:00
+
+------------------------------------------------------------------
+   Listados
+------------------------------------------------------------------
+   1. Todos los docentes
+   2. Docentes por apellido
+   3. Docentes por cédula
+   4. NRC disponibles y ocupados
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/08.txt. Hasta luego.

@@ -1,0 +1,436 @@
+bin/asistencia ev/13.txt
+Entradas
+4
+7
+Entrada
+G404
+7
+Entrada
+G405
+7
+Entrada
+G406
+7
+Entrada
+G407
+7
+Entrada
+Laboratorio 1
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Mapa de ejemplo (ficticio) · Distancias en metros
+  0 o cancelar: volver. Salir: guardar y cerrar.
+  Lugares: G404, G405, G406, G407, Laboratorio 1, Pasillo, Entrada
+  Las 5 aulas son las mismas del menú de asignación.
+  Entrada y Pasillo son solo puntos de paso.
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       |
+              | 40 m                  | 20 m                  | 30 m
+              |                       |                       |
+       [Laboratorio 1]---- 30 ----[Pasillo]------ 25 ------[G407]
+              |                       |                       |
+              |                       | 35 m                  |
+              |                       |                       |
+              +------- 80 --------[Entrada]-------- 50 -------+
+
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+        G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+        G407          <-- 25 m --> Pasillo
+        G407          <-- 50 m --> Entrada
+        Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+        Pasillo       <-- 35 m --> Entrada
+  Origen:   Destino: 
+  Origen y destino: Entrada a G404
+  Leyenda: [*] tramo de la ruta mínima · [+] tramo de la ruta alternativa
+           [*+] tramo de ambas rutas
+  Mapa (distancias en metros):
+
+           [G404]******* 25 *******[G405]------- 60 -------[G406]
+              o                       *                       |
+              o 40 m                  * 20 m                  | 30 m
+              o                       *                       |
+       [Laboratorio 1]oooo 30 oooo[Pasillo]------ 25 ------[G407]
+              |                       @                       |
+              |                       @ 35 m                  |
+              |                       @                       |
+              +------- 80 --------[Entrada]-------- 50 -------+
+
+  En el mapa: * ruta mínima · o ruta alternativa · @ tramo de ambas
+  Conexiones (doble sentido, metros):
+   [*]  G404          <-- 25 m --> G405
+   [+]  G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+   [*]  G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+        G407          <-- 25 m --> Pasillo
+        G407          <-- 50 m --> Entrada
+   [+]  Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+   [*+] Pasillo       <-- 35 m --> Entrada
+  [*] Ruta mínima (Dijkstra): Entrada -> Pasillo -> G405 -> G404
+      Total: 35 + 20 + 25 = 80 m
+  [+] Ruta alternativa: Entrada -> Pasillo -> Laboratorio 1 -> G404
+      Total: 35 + 30 + 40 = 105 m
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Mapa de ejemplo (ficticio) · Distancias en metros
+  0 o cancelar: volver. Salir: guardar y cerrar.
+  Lugares: G404, G405, G406, G407, Laboratorio 1, Pasillo, Entrada
+  Las 5 aulas son las mismas del menú de asignación.
+  Entrada y Pasillo son solo puntos de paso.
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       |
+              | 40 m                  | 20 m                  | 30 m
+              |                       |                       |
+       [Laboratorio 1]---- 30 ----[Pasillo]------ 25 ------[G407]
+              |                       |                       |
+              |                       | 35 m                  |
+              |                       |                       |
+              +------- 80 --------[Entrada]-------- 50 -------+
+
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+        G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+        G407          <-- 25 m --> Pasillo
+        G407          <-- 50 m --> Entrada
+        Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+        Pasillo       <-- 35 m --> Entrada
+  Origen:   Destino: 
+  Origen y destino: Entrada a G405
+  Leyenda: [*] tramo de la ruta mínima · [+] tramo de la ruta alternativa
+           [*+] tramo de ambas rutas
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       @                       |
+              | 40 m                  @ 20 m                  | 30 m
+              |                       @                       |
+       [Laboratorio 1]---- 30 ----[Pasillo]oooooo 25 oooooo[G407]
+              |                       *                       o
+              |                       * 35 m                  o
+              |                       *                       o
+              +------- 80 --------[Entrada]oooooooo 50 oooooooo
+
+  En el mapa: * ruta mínima · o ruta alternativa · @ tramo de ambas
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+   [*+] G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+   [+]  G407          <-- 25 m --> Pasillo
+   [+]  G407          <-- 50 m --> Entrada
+        Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+   [*]  Pasillo       <-- 35 m --> Entrada
+  [*] Ruta mínima (Dijkstra): Entrada -> Pasillo -> G405
+      Total: 35 + 20 = 55 m
+  [+] Ruta alternativa: Entrada -> G407 -> Pasillo -> G405
+      Total: 50 + 25 + 20 = 95 m
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Mapa de ejemplo (ficticio) · Distancias en metros
+  0 o cancelar: volver. Salir: guardar y cerrar.
+  Lugares: G404, G405, G406, G407, Laboratorio 1, Pasillo, Entrada
+  Las 5 aulas son las mismas del menú de asignación.
+  Entrada y Pasillo son solo puntos de paso.
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       |
+              | 40 m                  | 20 m                  | 30 m
+              |                       |                       |
+       [Laboratorio 1]---- 30 ----[Pasillo]------ 25 ------[G407]
+              |                       |                       |
+              |                       | 35 m                  |
+              |                       |                       |
+              +------- 80 --------[Entrada]-------- 50 -------+
+
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+        G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+        G407          <-- 25 m --> Pasillo
+        G407          <-- 50 m --> Entrada
+        Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+        Pasillo       <-- 35 m --> Entrada
+  Origen:   Destino: 
+  Origen y destino: Entrada a G406
+  Leyenda: [*] tramo de la ruta mínima · [+] tramo de la ruta alternativa
+           [*+] tramo de ambas rutas
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       @
+              | 40 m                  | 20 m                  @ 30 m
+              |                       |                       @
+       [Laboratorio 1]---- 30 ----[Pasillo]oooooo 25 oooooo[G407]
+              |                       o                       *
+              |                       o 35 m                  *
+              |                       o                       *
+              +------- 80 --------[Entrada]******** 50 ********
+
+  En el mapa: * ruta mínima · o ruta alternativa · @ tramo de ambas
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+        G405          <-- 20 m --> Pasillo
+   [*+] G406          <-- 30 m --> G407
+   [+]  G407          <-- 25 m --> Pasillo
+   [*]  G407          <-- 50 m --> Entrada
+        Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+   [+]  Pasillo       <-- 35 m --> Entrada
+  [*] Ruta mínima (Dijkstra): Entrada -> G407 -> G406
+      Total: 50 + 30 = 80 m
+  [+] Ruta alternativa: Entrada -> Pasillo -> G407 -> G406
+      Total: 35 + 25 + 30 = 90 m
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Mapa de ejemplo (ficticio) · Distancias en metros
+  0 o cancelar: volver. Salir: guardar y cerrar.
+  Lugares: G404, G405, G406, G407, Laboratorio 1, Pasillo, Entrada
+  Las 5 aulas son las mismas del menú de asignación.
+  Entrada y Pasillo son solo puntos de paso.
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       |
+              | 40 m                  | 20 m                  | 30 m
+              |                       |                       |
+       [Laboratorio 1]---- 30 ----[Pasillo]------ 25 ------[G407]
+              |                       |                       |
+              |                       | 35 m                  |
+              |                       |                       |
+              +------- 80 --------[Entrada]-------- 50 -------+
+
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+        G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+        G407          <-- 25 m --> Pasillo
+        G407          <-- 50 m --> Entrada
+        Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+        Pasillo       <-- 35 m --> Entrada
+  Origen:   Destino: 
+  Origen y destino: Entrada a G407
+  Leyenda: [*] tramo de la ruta mínima · [+] tramo de la ruta alternativa
+           [*+] tramo de ambas rutas
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       |
+              | 40 m                  | 20 m                  | 30 m
+              |                       |                       |
+       [Laboratorio 1]---- 30 ----[Pasillo]oooooo 25 oooooo[G407]
+              |                       o                       *
+              |                       o 35 m                  *
+              |                       o                       *
+              +------- 80 --------[Entrada]******** 50 ********
+
+  En el mapa: * ruta mínima · o ruta alternativa · @ tramo de ambas
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+        G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+   [+]  G407          <-- 25 m --> Pasillo
+   [*]  G407          <-- 50 m --> Entrada
+        Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+   [+]  Pasillo       <-- 35 m --> Entrada
+  [*] Ruta mínima (Dijkstra): Entrada -> G407
+      Total: 50 = 50 m
+  [+] Ruta alternativa: Entrada -> Pasillo -> G407
+      Total: 35 + 25 = 60 m
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Mapa de ejemplo (ficticio) · Distancias en metros
+  0 o cancelar: volver. Salir: guardar y cerrar.
+  Lugares: G404, G405, G406, G407, Laboratorio 1, Pasillo, Entrada
+  Las 5 aulas son las mismas del menú de asignación.
+  Entrada y Pasillo son solo puntos de paso.
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       |
+              | 40 m                  | 20 m                  | 30 m
+              |                       |                       |
+       [Laboratorio 1]---- 30 ----[Pasillo]------ 25 ------[G407]
+              |                       |                       |
+              |                       | 35 m                  |
+              |                       |                       |
+              +------- 80 --------[Entrada]-------- 50 -------+
+
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+        G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+        G407          <-- 25 m --> Pasillo
+        G407          <-- 50 m --> Entrada
+        Laboratorio 1 <-- 30 m --> Pasillo
+        Laboratorio 1 <-- 80 m --> Entrada
+        Pasillo       <-- 35 m --> Entrada
+  Origen:   Destino: 
+  Origen y destino: Entrada a Laboratorio 1
+  Leyenda: [*] tramo de la ruta mínima · [+] tramo de la ruta alternativa
+           [*+] tramo de ambas rutas
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       |
+              | 40 m                  | 20 m                  | 30 m
+              |                       |                       |
+       [Laboratorio 1]**** 30 ****[Pasillo]------ 25 ------[G407]
+              o                       *                       |
+              o                       * 35 m                  |
+              o                       *                       |
+              oooooooo 80 oooooooo[Entrada]-------- 50 -------+
+
+  En el mapa: * ruta mínima · o ruta alternativa · @ tramo de ambas
+  Conexiones (doble sentido, metros):
+        G404          <-- 25 m --> G405
+        G404          <-- 40 m --> Laboratorio 1
+        G405          <-- 60 m --> G406
+        G405          <-- 20 m --> Pasillo
+        G406          <-- 30 m --> G407
+        G407          <-- 25 m --> Pasillo
+        G407          <-- 50 m --> Entrada
+   [*]  Laboratorio 1 <-- 30 m --> Pasillo
+   [+]  Laboratorio 1 <-- 80 m --> Entrada
+   [*]  Pasillo       <-- 35 m --> Entrada
+  [*] Ruta mínima (Dijkstra): Entrada -> Pasillo -> Laboratorio 1
+      Total: 35 + 30 = 65 m
+  [+] Ruta alternativa: Entrada -> Laboratorio 1
+      Total: 80 = 80 m
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/13.txt. Hasta luego.

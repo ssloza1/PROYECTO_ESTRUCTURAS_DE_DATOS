@@ -1,0 +1,170 @@
+bin/asistencia ev/11.txt
+Entradas
+3
+2
+3
+0
+4
+1
+1700000027
+4
+21/12/2026
+09:00
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Listados
+------------------------------------------------------------------
+   1. Todos los docentes
+   2. Docentes por apellido
+   3. Docentes por cédula
+   4. NRC disponibles y ocupados
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Docentes por APELLIDOS (Merge Sort estable, 2)
+  Cédula      Apellidos  Nombres   NRC  Estado
+  --------------------------------------------
+  1700000035  Bravo      Ana       0    ACTIVO
+  1700000027  Solis      Fernando  4    ACTIVO
+
+------------------------------------------------------------------
+   Listados
+------------------------------------------------------------------
+   1. Todos los docentes
+   2. Docentes por apellido
+   3. Docentes por cédula
+   4. NRC disponibles y ocupados
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Docentes por CÉDULA (Merge Sort estable, 2)
+  Cédula      Apellidos  Nombres   NRC  Estado
+  --------------------------------------------
+  1700000027  Solis      Fernando  4    ACTIVO
+  1700000035  Bravo      Ana       0    ACTIVO
+
+------------------------------------------------------------------
+   Listados
+------------------------------------------------------------------
+   1. Todos los docentes
+   2. Docentes por apellido
+   3. Docentes por cédula
+   4. NRC disponibles y ocupados
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción:   0 o cancelar: volver. Salir: guardar y cerrar.
+  Cédula del docente:   Búsqueda hash: posición 0 de 11. Comparaciones: 1
+------------------------------------------------------------------
+  Docente  : Fernando Solis
+  Cédula   : 1700000027
+  Carné    : Sin asignar
+  Correo   : fsolis@espe.edu.ec
+  Teléfono : Sin dato
+  Dirección: Sin dato
+  Estado   : ACTIVO
+  NRC asignados:
+   NRC   Materia           Aula  Días              Franja      Estado
+   -----------------------------------------------------------------------------
+   32500 Estructura de     A-101 Lun, Mié, Vie     09:00-11:00 Vigente desde
+         Datos                                                 17/12/2026
+   32501 Estructura de     A-102 Lun, Mié, Vie     07:00-09:00 Vigente desde
+         Datos                                                 17/12/2026
+   32502 Poo               A-103 Lun, Mar, Mié,    11:00-13:00 Vigente desde
+                                 Jue                           17/12/2026
+   32503 Fundamentos de    A-104 Vie               11:00-13:00 Vigente desde
+         Programacion                                          17/12/2026
+  Franjas por día:  Lun: 3  Mar: 1  Mié: 3  Jue: 1  Vie: 3  (máximo 3 por día)
+  Asistencias registradas: 11
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción:   0 o cancelar: volver. Salir: guardar y cerrar.
+  Fecha dd/mm/aaaa (Enter = hoy):   Hora de inicio (ej. 07:00): 
+  Clases del 21/12/2026 (Lunes) a las 09:00  [Pasos de búsqueda binaria: 8]
+  Clases programadas (1):
+   Cédula      Docente         NRC    Materia              Franja       Aula
+   --------------------------------------------------------------------------
+   1700000027  Fernando Solis  32500  Estructura de Datos  09:00-11:00  A-101
+  Marcaciones registradas (1):
+   21/12/2026 | 1700000027 Fernando Solis | NRC 32500 Estructura de Datos
+       (09:00-11:00) | entrada 09:00:00 | salida 10:55:00 | estado COMPLETO
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/11.txt. Hasta luego.

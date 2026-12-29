@@ -1,0 +1,25 @@
+bin/asistencia ev/15.txt
+Entradas
+0
+Consola
+  Aviso: ev/15.txt (línea 40): asistencia con 4 campos (se esperan 6 o 10);
+      omitida.
+  [AVISO] 1 línea(s) de ev/15.txt no se pudieron leer tal como están. Para no
+      perder esa información, ese archivo no se modificará.
+  Los cambios de esta sesión se guardarán en ev/15_recuperado_2.txt. Revise y
+      corrija el original antes de volver a usarlo.
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/15_recuperado_2.txt. Hasta luego.
+  El archivo original ev/15.txt quedó sin cambios.

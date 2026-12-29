@@ -1,0 +1,149 @@
+Ejemplo real generado con el programa (reloj fijo 18/12/2026 10:00:00, ancho 100 columnas, datos ficticios).
+
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 18/12/2026 10:00:00 (Viernes)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 1
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 1
+
+========== REGISTRAR DOCENTE ==========
+  0 o cancelar: volver. Salir: guardar y cerrar.
+
+DATOS PERSONALES
+Cédula: 1700000050
+Nombres: StEvEN
+Apellidos: sOLÍs
+Dirección: ab
+  Escriba una dirección de 3 a 120 caracteres.
+Dirección: Quito centro
+Teléfono: 0891234567
+  Teléfono incorrecto. Use 9 dígitos para un fijo (empieza en 0) o 10 para un celular (empieza en 09).
+Teléfono: 0991234567
+
+DATOS INSTITUCIONALES
+Carné: L00400001
+Correo: ssolis@espe.edu.ec (generado automáticamente)
+Estado: ACTIVO
+
+  Se registrará a Steven Solís.
+¿Confirmar registro? (s/n, 0 para volver): n
+  Registro cancelado: no se guardó ningún dato.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 1
+
+========== REGISTRAR DOCENTE ==========
+  0 o cancelar: volver. Salir: guardar y cerrar.
+
+DATOS PERSONALES
+Cédula: 1700000050
+Nombres: StEvEN
+Apellidos: sOLÍs
+Dirección: Quito centro
+Teléfono: 0991234567
+
+DATOS INSTITUCIONALES
+Carné: L00400001
+Correo: ssolis@espe.edu.ec (generado automáticamente)
+Estado: ACTIVO
+
+  Se registrará a Steven Solís.
+¿Confirmar registro? (s/n, 0 para volver): s
+  Docente registrado correctamente. Correo institucional: ssolis@espe.edu.ec. Aún no tiene NRC
+      asignados.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 1
+
+========== REGISTRAR DOCENTE ==========
+  0 o cancelar: volver. Salir: guardar y cerrar.
+
+DATOS PERSONALES
+Cédula: 1700000068
+Nombres: santiago
+Apellidos: SOLÍS
+Dirección: Cumbayá
+Teléfono: 022345678
+
+DATOS INSTITUCIONALES
+Carné: L00400001
+  El carné L00400001 ya pertenece al docente 1700000050. Escriba otro.
+Carné: L00400002
+Correo: sasolis@espe.edu.ec (generado automáticamente)
+Estado: ACTIVO
+
+  Se registrará a Santiago Solís.
+¿Confirmar registro? (s/n, 0 para volver): s
+  Docente registrado correctamente. Correo institucional: sasolis@espe.edu.ec. Aún no tiene NRC
+      asignados.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 0
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 18/12/2026 10:00:00 (Viernes)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 0
+
+  Datos guardados en datos_demo.txt. Hasta luego.

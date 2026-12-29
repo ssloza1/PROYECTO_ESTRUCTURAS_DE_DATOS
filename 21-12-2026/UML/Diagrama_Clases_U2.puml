@@ -1,0 +1,640 @@
+@startuml Diagrama_Clases_U2
+' =====================================================================
+' Sistema de Control de Asistencia Docente - Allauca / Loza - Unidad 2
+' VERSION COMPLETA (entrega academica). Actualizada el 20/12/2026.
+' Fuente: los encabezados src/*.h, miembro por miembro.
+' Son exactamente las DIEZ clases del UML. Los modulos auxiliares
+' (namespaces validacion, consola, ordenamiento, mapa, reloj) son
+' funciones libres y NO se dibujan como clases.
+' Convencion: + publico, - privado, # protegido, {static}, {abstract}.
+' Los tipos "std::" se escriben sin el prefijo para que el diagrama sea legible.
+' La version anterior esta en UML/version_anterior_2026-12-20/.
+' =====================================================================
+skinparam classAttributeIconSize 0
+skinparam dpi 150
+skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 140
+skinparam ranksep 80
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam noteFontSize 11
+skinparam class {
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #999999
+}
+hide empty members
+
+' ------------------------------------------------------------- Interfaz
+class InterfazConsola {
+  .. tipos anidados (no son clases del modelo) ..
+  + Resultado : clase anidada { exito : bool, mensaje : string }
+  + TipoMarcacion : enum class { ENTRADA, SALIDA }
+  + FuenteReloj : using function<void(Fecha&, Tiempo&)>
+  - EntradaFinalizada : clase anidada (excepcion interna)
+  - OperacionCancelada : clase anidada (excepcion interna)
+  .. datos ..
+  - listaDocentes : ListaDoble<Docente>
+  - listaNRC : ListaDoble<NRC>
+  - listaAsistencia : ListaDoble<RegistroAsistencia>
+  - listaFranjas : ListaDoble<FranjaHoraria>
+  - rutaDatos : string
+  - in : istream&
+  - out : ostream&
+  - guardadoAutomatico : bool
+  - relojFuente : FuenteReloj
+  - motivo : string
+  - advertenciasCarga : vector<string>
+  - anchoConsola : int
+  - archivoProtegido : bool
+  - rutaGuardado : string
+  - lineasConProblema : int
+  - siguienteCodigoNRC : int
+  .. indice hash (mutable) ..
+  - hashValido : bool
+  - hashCabeza : vector<int>
+  - hashSiguiente : vector<int>
+  - hashRefs : vector<Docente*>
+  .. indice arbol B+ (mutable) ..
+  - bpValido : bool
+  - bpRefs : vector<const RegistroAsistencia*>
+  - bpEsHoja : vector<char>
+  - bpClaves : vector<vector<int>>
+  - bpHijos : vector<vector<int>>
+  - bpSiguiente : vector<int>
+  - bpRaiz : int
+  - bpAltura : int
+  -- constructores --
+  + <<create>> InterfazConsola(rutaDatos : const string& = "datos.txt", entrada : istream& = cin, salida : ostream& = cout, cargarAlIniciar : bool = true)  {explicit}
+  + <<create>> InterfazConsola(otra : const InterfazConsola&)  {delete}
+  + operator=(otra : const InterfazConsola&) : InterfazConsola&  {delete}
+  -- menu (publicos) --
+  + mostrarMenu() : void
+  + ejecutar() : void
+  + solicitarIngreso() : void
+  + solicitarSalida() : void
+  + solicitarRegistroDocente() : void
+  + solicitarAsignacionNRC() : void
+  + consultarAsistenciaPorFecha(fecha : const Fecha&) : void
+  + solicitarRegistroNRC() : void
+  + solicitarRegistroFranjaHoraria() : void
+  + solicitarActualizarDocente() : void
+  + solicitarEliminacionDocente() : void
+  + solicitarConsultaDocente() : void
+  + solicitarLiberacionNRC() : void
+  -- logica sin consola (publicos) --
+  + registrarDocente(cedula : const string&, nombre : const string&, apellidos : const string&, direccion : const string&, telefono : const string&, idCarnet : const string&) : Resultado
+  + correoPropuesto(nombre : const string&, apellidos : const string&) : string
+  + actualizarDocente(cedula : const string&, nombre : const string&, apellidos : const string&, direccion : const string&, telefono : const string&, idCarnet : const string&) : Resultado
+  + cambiarEstadoDocente(cedula : const string&, activo : bool) : Resultado
+  + eliminarDocente(cedula : const string&) : Resultado
+  + registrarFranjaAutorizada(idFranja : int) : Resultado
+  + cambiarEstadoFranja(idFranja : int, activo : bool) : Resultado
+  + generarNRC(materias : const vector<string>&, codigosGenerados : vector<int>* = nullptr) : Resultado
+  + getSiguienteCodigoNRC() : int
+  + codigosNRCDisponibles() : int
+  + validarAsignacion(cedula : const string&, codigo : int, dias : const vector<int>&, idFranja : int, aula : const string&) : string
+  + asignarDocenteNRC(cedula : const string&, codigo : int, dias : const vector<int>&, idFranja : int, aula : const string&) : Resultado
+  + liberarNRC(cedula : const string&, codigo : int) : Resultado
+  + reasignarNRC(codigo : int, nuevaCedula : const string&) : Resultado
+  + registrarMarcacion(cedula : const string&, codigoNRC : int, tipo : TipoMarcacion, fecha : const Fecha&, hora : const Tiempo&) : Resultado
+  -- consultas (publicos) --
+  + consultarDocente(cedula : const string&) : const Docente*
+  + consultarNRC(codigo : int) : const NRC*
+  + consultarFranja(idFranja : int) : const FranjaHoraria*
+  + consultarRegistro(cedula : const string&, codigoNRC : int, fecha : const Fecha&) : const RegistroAsistencia*
+  + nrcDeDocente(cedula : const string&) : vector<const NRC*>
+  + asistenciasPorFecha(fecha : const Fecha&) : vector<const RegistroAsistencia*>
+  + contarAsistenciasDocente(cedula : const string&) : int
+  + contarAsistenciasNRC(codigoNRC : int) : int
+  + getListaDocentes() : const ListaDoble<Docente>&
+  + getListaNRC() : const ListaDoble<NRC>&
+  + getListaAsistencia() : const ListaDoble<RegistroAsistencia>&
+  + getListaFranjas() : const ListaDoble<FranjaHoraria>&
+  + franjasDelDocenteEnDia(cedula : const string&, diaSemana : int) : int
+  + clasesProgramadasEn(fecha : const Fecha&, asignaciones : vector<int>* = nullptr) : vector<const NRC*>
+  + cedulaProgramada(n : const NRC&, asignacion : int) : string
+  + docenteProgramado(n : const NRC&, asignacion : int) : string
+  + franjaProgramada(n : const NRC&, asignacion : int) : string
+  + inicioProgramado(n : const NRC&, asignacion : int) : int
+  + historialAsignaciones(codigoNRC : int) : string
+  + proximaClaseHabitual(codigoNRC : int, desde : const Fecha&) : optional<Fecha>
+  -- ordenamiento, busqueda, hash y arbol B+ (publicos) --
+  + docentesOrdenados(porApellidos : bool) : vector<const Docente*>
+  + asistenciasOrdenadas() : vector<const RegistroAsistencia*>
+  + buscarClasesPorHorario(fecha : const Fecha&, horaInicio : const Tiempo&, programadas : vector<const NRC*>&, reales : vector<const RegistroAsistencia*>&, pasos : int* = nullptr, asignaciones : vector<int>* = nullptr) : void
+  + {static} posicionHash(cedula : const string&, capacidad : int) : int
+  + getCapacidadHash() : int
+  + buscarDocenteHash(cedula : const string&, comparaciones : int* = nullptr) : const Docente*
+  + describirHash() : string
+  + construirIndiceBPlus() : void
+  + consultarAsistenciasBPlus(desde : const Fecha&, hasta : const Fecha&, materia : const string& = "", recorrido : string* = nullptr) : vector<const RegistroAsistencia*>
+  + describirArbolBPlus() : string
+  + verificarArbolBPlus(motivo : string* = nullptr) : bool
+  + getAlturaBPlus() : int
+  + getNumeroHojasBPlus() : int
+  -- persistencia y configuracion (publicos) --
+  + guardarDatos(error : string* = nullptr) : bool
+  + cargarDatos() : void
+  + getAdvertenciasCarga() : const vector<string>&
+  + getRutaDatos() : const string&
+  + archivoOriginalProtegido() : bool
+  + getRutaGuardado() : const string&
+  + setGuardadoAutomatico(activo : bool) : void
+  + setReloj(fuente : FuenteReloj) : void
+  + setAnchoConsola(columnas : int) : void
+  -- privados: logica --
+  - buscarDocentePorCedula(cedula : const string&) : Docente*
+  - buscarNRC(codigo : int) : NRC*
+  - asignarNRC(cedula : const string&, codigoNRC : int) : bool
+  - validarConflictoHorario(cedula : const string&, codigoNRC : int) : bool
+  - buscarRegistroAsistencia(cedula : const string&, codigoNRC : int, fecha : const Fecha&) : RegistroAsistencia*
+  - buscarFranja(idFranja : int) : FranjaHoraria*
+  - decidirCorreo(nuevo : const Docente&, prefijo : string&, sufijo : int&) : Resultado
+  - validarDatosDocente(d : const Docente&, cedulaExcluida : const string*) : Resultado
+  - altaDocente(d : Docente) : Resultado
+  - registrarDocenteHeredado(cedula : const string&, nombre : const string&, apellidos : const string&) : Resultado
+  - registrarNRC(codigo : int, materia : const string&, aula : const string&, dias : const vector<int>&, idFranja : int, cedula : const string&) : Resultado
+  - validarAsignacionInterna(cedula : const string&, codigo : int, dias : const vector<int>&, idFranja : int, aula : const string&, aulaHeredada : bool) : string
+  - asignarInterno(cedula : const string&, codigo : int, dias : const vector<int>&, idFranja : int, aula : const string&, aulaHeredada : bool) : Resultado
+  - inicioDeNuevaAsignacion(n : const NRC&) : Fecha
+  - conflictoEnFechasConcretas(cedula : const string&, candidato : const NRC&, inicio : const Fecha&) : string
+  -- privados: persistencia --
+  - persistir() : string
+  - limpiarTodo() : void
+  - cargarMeta(c : const vector<string>&, linea : int) : void
+  - cargarDocente(c : const vector<string>&, linea : int) : void
+  - cargarFranja(c : const vector<string>&, linea : int) : void
+  - cargarNRC(c : const vector<string>&, linea : int) : void
+  - cargarAsistencia(c : const vector<string>&, linea : int) : void
+  - cargarHistorialNRC(c : const vector<string>&, linea : int) : void
+  - advertir(linea : int, texto : const string&) : void
+  - protegerArchivoOriginal() : void
+  -- privados: entrada por consola --
+  - leerLinea(indicacion : const string&, maxCaracteres : size_t = 0, tipoCampo : int = 0, ceroEsDato : bool = false) : string
+  - leerTextoValido(indicacion : const string&, valido : const function<bool(const string&)>&, error : const string&, permitirVacio : bool = false, maxCaracteres : size_t = 0, tipoCampo : int = 0) : string
+  - leerEntero(indicacion : const string&, minimo : int, maximo : int) : int
+  - leerOpcion(indicacion : const string&, maximo : int) : int
+  - leerCodigoNRC(indicacion : const string&) : int
+  - leerSiNo(indicacion : const string&) : bool
+  - leerCedula(indicacion : const string&) : string
+  - leerTelefono(indicacion : const string&, permitirVacio : bool = false) : string
+  - leerCarnet(actual : const string& = "", cedulaExcluida : const string* = nullptr) : string
+  - leerDias() : vector<int>
+  - leerFecha(indicacion : const string&, permitirHoy : bool = true) : Fecha
+  - submenu(titulo : const string&, opciones : const vector<string>&) : int
+  -- privados: presentacion y flujos --
+  - mostrarDocenteYNRC(d : const Docente&) : void
+  - mostrarFichaResumida(d : const Docente&) : void
+  - mostrarCargaSemanal(d : const Docente&) : void
+  - estadoAsignacionTexto(n : const NRC&) : string
+  - seleccionarAula(cedula : const string&, codigo : int, dias : const vector<int>&, idFranja : int) : string
+  - ocupacionAula(aula : const string&, cedula : const string&, codigo : int, dias : const vector<int>&, idFranja : int) : string
+  - anchoActual() : int
+  - nombreDocente(d : const Docente&) : string
+  - imprimirResultado(r : const Resultado&) : void
+  - flujoRegistroDocente(cedulaPrevia : const string&) : void
+  - flujoMarcacion(tipo : TipoMarcacion) : void
+  - flujoListados(nrc : bool) : void
+  - flujoGenerarNRC() : void
+  - flujoFeriados() : void
+  - flujoBusquedaBinaria() : void
+  - flujoArbolBPlus(soloEstructura : bool) : void
+  - flujoRutas() : void
+  - flujoProximaClase() : void
+  - flujoDocentesOrdenados(porApellidos : bool) : void
+  -- privados: reloj e indices --
+  - capturarAhora(fecha : Fecha&, hora : Tiempo&) : void
+  - asegurarCatalogoFranjas() : void
+  - invalidarIndices() : void
+  - construirHash() : void
+}
+
+' ------------------------------------------------------------- Estructuras genericas
+class "ListaDoble<T>" as ListaDoble {
+  - cabeza : Nodo<T>*
+  - cola : Nodo<T>*
+  - tamano : int
+  --
+  + <<create>> ListaDoble()
+  + <<create>> ListaDoble(otra : const ListaDoble&)  {delete}
+  + <<create>> ListaDoble(otra : ListaDoble&&)  {noexcept}
+  + <<destroy>> ~ListaDoble()
+  + operator=(otra : const ListaDoble&) : ListaDoble&  {delete}
+  + operator=(otra : ListaDoble&&) : ListaDoble&  {noexcept}
+  + insertar(dato : T) : void
+  + eliminar(dato : T) : bool
+  + eliminarNodo(objetivo : Nodo<T>*) : bool
+  + buscar(dato : T) : Nodo<T>*
+  + buscarSi<Predicado>(pred : Predicado) : Nodo<T>*
+  + imprimir(os : ostream& = cout) : void
+  + mostrarRecursivo(actual : Nodo<T>*, os : ostream& = cout) : void
+  + getCabeza() : Nodo<T>*
+  + getCola() : Nodo<T>*
+  + getTamano() : int
+  + estaVacia() : bool
+  + vaciar() : void
+  - desenlazarYBorrar(n : Nodo<T>*) : void
+}
+
+class "Nodo<T>" as Nodo {
+  - docente : T
+  - siguiente : Nodo<T>*
+  - anterior : Nodo<T>*
+  --
+  + <<create>> Nodo(docente : T)  {explicit}
+  + <<create>> Nodo(otro : const Nodo&)  {delete}
+  + <<create>> Nodo(otro : Nodo&&)  {delete}
+  + <<destroy>> ~Nodo()  {default}
+  + operator=(otro : const Nodo&) : Nodo&  {delete}
+  + operator=(otro : Nodo&&) : Nodo&  {delete}
+  + getSiguiente() : Nodo<T>*
+  + setSiguiente(newSiguiente : Nodo<T>*) : void
+  + getAnterior() : Nodo<T>*
+  + setAnterior(newAnterior : Nodo<T>*) : void
+  + getDocente() : T&
+  + getDocente() : const T&  {const}
+  + setDocente(newDocente : T) : void
+}
+
+' ------------------------------------------------------------- Personas
+abstract class Persona {
+  # cedula : string
+  # nombre : string
+  # apellidos : string
+  # direccion : string
+  # telefono : string
+  --
+  # <<create>> Persona()  {default}
+  # <<create>> Persona(cedula : const string&, nombre : const string&, apellidos : const string&, direccion : const string&, telefono : const string&)
+  # <<create>> Persona(otra : const Persona&)  {default}
+  # <<create>> Persona(otra : Persona&&)  {default}
+  + <<destroy>> ~Persona()  {virtual, default}
+  # operator=(otra : const Persona&) : Persona&  {default}
+  # operator=(otra : Persona&&) : Persona&  {default}
+  + getCedula() : string
+  + setCedula(newCedula : const string&) : void
+  + getNombre() : string
+  + setNombre(newNombre : const string&) : void
+  + getApellidos() : string
+  + setApellidos(newApellidos : const string&) : void
+  + getDireccion() : string
+  + setDireccion(newDireccion : const string&) : void
+  + getTelefono() : string
+  + setTelefono(newTelefono : const string&) : void
+  + {abstract} validarCedula() : bool
+  + validarNombre() : bool
+  + validarApellidos() : bool
+  + validarDireccion() : bool
+  + validarTelefono() : bool
+}
+
+class Docente {
+  - idCarnet : string
+  - email : string
+  - activo : bool
+  + {static} DOMINIO : const string = "@espe.edu.ec"
+  --
+  + <<create>> Docente()
+  + <<create>> Docente(cedula : const string&, nombre : const string&, apellidos : const string&, direccion : const string&, telefono : const string&, idCarnet : const string&)
+  + getIdCarnet() : string
+  + setIdCarnet(newIdCarnet : const string&) : void
+  + getEmail() : string
+  - setEmail(newEmail : const string&) : void
+  + getActivo() : bool
+  + setActivo(newActivo : bool) : void
+  + validarEmail() : bool
+  + generarCorreoInstitucional() : string
+  + validarCedula() : bool  {override}
+  + {static} prefijoCorreo(nombres : const string&, apellidos : const string&) : string
+  + {static} prefijosCorreo(nombres : const string&, apellidos : const string&) : vector<string>
+  + asignarCorreoInstitucional(sufijo : int = 0) : void
+  + asignarCorreoInstitucional(prefijo : const string&, sufijo : int) : void
+  + validarIdCarnet() : bool
+  + esHomonimoDe(otro : const Docente&) : bool
+  + operator==(otro : const Docente&) : bool
+}
+
+' ------------------------------------------------------------- NRC
+class NRC {
+  - nrc : int
+  - nombreMateria : string
+  - aula : string
+  - diasClase : vector<int>
+  - docente : Docente*
+  - franjaHoraria : FranjaHoraria*
+  - fechaAsignacion : optional<Fecha>
+  - histCedula : vector<string>
+  - histMateria : vector<string>
+  - histAula : vector<string>
+  - histDias : vector<vector<int>>
+  - histIdFranja : vector<int>
+  - histHoraInicio : vector<Tiempo>
+  - histHoraFin : vector<Tiempo>
+  - histDesde : vector<optional<Fecha>>
+  - histHasta : vector<Fecha>
+  + {static} ASIGNACION_VIGENTE : const int = -1
+  + {static} SIN_ASIGNACION : const int = -2
+  + {static} NRC_MINIMO : const int = 10000
+  + {static} NRC_MAXIMO : const int = 99999
+  + {static} NRC_INICIAL : const int = 32500
+  --
+  + <<create>> NRC()
+  + <<create>> NRC(nrc : int, nombreMateria : const string&, aula : const string&, diasClase : const vector<int>&, docente : Docente* = nullptr, franja : FranjaHoraria* = nullptr)
+  + getNrc() : int
+  + setNrc(newNrc : int) : void
+  + getNombreMateria() : string
+  + setNombreMateria(newNombreMateria : const string&) : void
+  + getAula() : string
+  + setAula(newAula : const string&) : void
+  + getDiasClase() : vector<int>
+  + setDiasClase(newDiasClase : const vector<int>&) : void
+  + getDocente() : Docente*
+  + setDocente(newDocente : Docente*) : void
+  + getFranjaHoraria() : FranjaHoraria*
+  + setFranjaHoraria(newFranja : FranjaHoraria*) : void
+  + getFechaAsignacion() : optional<Fecha>
+  + setFechaAsignacion(f : const optional<Fecha>&) : void
+  + estaDisponible() : bool
+  + liberar() : void
+  + vigenteEn(fecha : const Fecha&) : bool
+  + terminarAsignacion(hasta : const Fecha&, cedula : const string&, inicio : const Tiempo&, fin : const Tiempo&, idFranja : int) : void
+  + agregarAsignacionHistorica(cedula : const string&, materia : const string&, aula : const string&, dias : const vector<int>&, idFranja : int, inicio : const Tiempo&, fin : const Tiempo&, desde : const optional<Fecha>&, hasta : const Fecha&) : void
+  + quitarUltimaAsignacionHistorica() : void
+  + getNumeroAsignacionesHistoricas() : int
+  + getFinUltimaAsignacion() : optional<Fecha>
+  + asignacionEn(fecha : const Fecha&) : int
+  + getCedulaHistorica(k : int) : string
+  + getMateriaHistorica(k : int) : string
+  + getAulaHistorica(k : int) : string
+  + getDiasHistoricos(k : int) : vector<int>
+  + getIdFranjaHistorica(k : int) : int
+  + getInicioHistorico(k : int) : Tiempo
+  + getFinHistorico(k : int) : Tiempo
+  + getDesdeHistorico(k : int) : optional<Fecha>
+  + getHastaHistorico(k : int) : Fecha
+  + {static} validarCodigo(codigo : int) : bool
+  + {static} motivoDiasInvalidos(dias : const vector<int>&) : string
+  + {static} validarDias(dias : const vector<int>&) : bool
+  + validarNombreMateria() : bool
+  + validarAula() : bool
+  + tieneDia(diaSemana : int) : bool
+  + compartenDia(otro : const NRC&) : bool
+  + {static} nombreDia(dia : int) : string
+  + diasComoTexto() : string
+  + operator==(otro : const NRC&) : bool
+}
+
+' ------------------------------------------------------------- Asistencia
+class RegistroAsistencia {
+  - fecha : Fecha
+  - horaLogueo : optional<Tiempo>
+  - horaSalida : optional<Tiempo>
+  - estado : bool
+  - docente : Docente*
+  - nrc : NRC*
+  - cedulaDocente : string
+  - codigoNRC : int
+  - materia : string
+  - aula : string
+  - horaInicioClase : optional<Tiempo>
+  - horaFinClase : optional<Tiempo>
+  --
+  + <<create>> RegistroAsistencia()
+  + <<create>> RegistroAsistencia(docente : Docente*, nrc : NRC*, fecha : const Fecha&)
+  + getFecha() : Fecha
+  + setFecha(newFecha : const Fecha&) : void
+  + getHoraLogueo() : optional<Tiempo>
+  + setHoraLogueo(newHoraLogueo : optional<Tiempo>) : void
+  + getHoraSalida() : optional<Tiempo>
+  + setHoraSalida(newHoraSalida : optional<Tiempo>) : void
+  + getEstado() : bool
+  + setEstado(newEstado : bool) : void
+  + marcarEntrada() : bool
+  + marcarSalida() : bool
+  + marcarEntrada(hora : const Tiempo&) : bool
+  + marcarSalida(hora : const Tiempo&) : bool
+  + getDocente() : Docente*
+  + setDocente(newDocente : Docente*) : void
+  + getNrc() : NRC*
+  + setNrc(newNrc : NRC*) : void
+  + getCedulaDocente() : string
+  + getCodigoNRC() : int
+  + getMateria() : string
+  + getAula() : string
+  + getHoraInicioClase() : optional<Tiempo>
+  + getHoraFinClase() : optional<Tiempo>
+  + setDatosClase(materia : const string&, aula : const string&, inicio : optional<Tiempo>, fin : optional<Tiempo>) : void
+  + tieneDatosDeHorario() : bool
+  + franjaComoTexto() : string
+  + {static} textoHora(h : const optional<Tiempo>&) : string
+  + mismaClave(cedula : const string&, codigoNRC : int, fecha : const Fecha&) : bool
+  + operator==(otro : const RegistroAsistencia&) : bool
+  - recalcularEstado() : void
+}
+
+' ------------------------------------------------------------- Horario
+class FranjaHoraria {
+  - idFranja : int
+  - horaInicio : Tiempo
+  - horaFin : Tiempo
+  - toleranciaMinutos : int
+  - activo : bool
+  - fechas : vector<Fecha>
+  + {static} TOLERANCIA_POR_DEFECTO : const int = 10
+  + {static} NUM_FRANJAS_AUTORIZADAS : const int = 7
+  + {static} NUM_FRANJAS_ASIGNABLES : const int = 4
+  --
+  + <<create>> FranjaHoraria()
+  + <<create>> FranjaHoraria(idFranja : int, horaInicio : const Tiempo&, horaFin : const Tiempo&, toleranciaMinutos : int = TOLERANCIA_POR_DEFECTO, activo : bool = true)
+  + getIdFranja() : int
+  + setIdFranja(newIdFranja : int) : void
+  + getHoraInicio() : Tiempo
+  + setHoraInicio(newHoraInicio : const Tiempo&) : void
+  + getHoraFin() : Tiempo
+  + setHoraFin(newHoraFin : const Tiempo&) : void
+  + getToleranciaMinutos() : int
+  + setToleranciaMinutos(newToleranciaMinutos : int) : void
+  + getActivo() : bool
+  + setActivo(newActivo : bool) : void
+  + getFechas() : const vector<Fecha>&
+  + agregarFecha(fecha : const Fecha&) : void
+  + tieneFecha(fecha : const Fecha&) : bool
+  + limpiarFechas() : void
+  + contieneHora(horaActual : const Tiempo&) : bool
+  + validarVentanaEntrada(hora : const Tiempo&) : bool
+  + validarVentanaSalida(hora : const Tiempo&) : bool
+  + inicioVentanaEntrada() : Tiempo
+  + finVentanaEntrada() : Tiempo
+  + inicioVentanaSalida() : Tiempo
+  + finVentanaSalida() : Tiempo
+  + {static} esFranjaAsignable(idFranja : int) : bool
+  + {static} crearAutorizada(idFranja : int) : FranjaHoraria
+  + esAutorizada() : bool
+  + seSuperponeCon(otra : const FranjaHoraria&) : bool
+  + toString() : string
+  + operator==(otra : const FranjaHoraria&) : bool
+}
+
+class Fecha {
+  - dia : int
+  - mes : int
+  - anio : int
+  - franjaHorarias : vector<FranjaHoraria*>
+  --
+  + <<create>> Fecha()
+  + <<create>> Fecha(dia : int, mes : int, anio : int)
+  + getDia() : int
+  + setDia(newDia : int) : void
+  + getMes() : int
+  + setMes(newMes : int) : void
+  + getAnio() : int
+  + setAnio(newAnio : int) : void
+  + establecer(dia : int, mes : int, anio : int) : void
+  + getFranjaHorarias() : const vector<FranjaHoraria*>&
+  + agregarFranjaHoraria(franja : FranjaHoraria*) : void
+  + {static} esBisiesto(anio : int) : bool
+  + {static} diasDelMes(mes : int, anio : int) : int
+  + {static} esValida(dia : int, mes : int, anio : int) : bool
+  + diaSemana() : int
+  + toString() : string
+  + {static} desdeTexto(texto : const string&) : optional<Fecha>
+  + diasDesdeEpoca() : long
+  + siguiente() : Fecha
+  + esFinDeSemana() : bool
+  + {static} domingoPascua(anio : int) : Fecha
+  + {static} restablecerCalendarioIntegrado() : void
+  + {static} cargarCalendario(ruta : const string&, error : string* = nullptr) : bool
+  + {static} cargarCalendarioDesdeTexto(contenido : const string&, error : string* = nullptr) : bool
+  + {static} anioCubierto(anio : int) : bool
+  + {static} aniosCubiertos() : vector<int>
+  + {static} estadoCobertura(anio : int) : string
+  + {static} fuenteCobertura(anio : int) : string
+  + {static} aniosSinCobertura(desde : const Fecha&, hasta : const Fecha&) : vector<int>
+  + esFeriado(nombre : string* = nullptr, fechaOriginal : string* = nullptr, base : string* = nullptr) : bool
+  + esLaborable() : bool
+  + motivoNoLaborable() : string
+  + {static} feriadosEntre(desde : const Fecha&, hasta : const Fecha&, nombres : vector<string>* = nullptr, originales : vector<string>* = nullptr) : vector<Fecha>
+  + siguienteDiaHabil() : optional<Fecha>
+  + operator==(otra : const Fecha&) : bool
+  + operator!=(otra : const Fecha&) : bool
+  + operator<(otra : const Fecha&) : bool
+  + operator<=(otra : const Fecha&) : bool
+}
+
+class Tiempo {
+  - hora : int
+  - minuto : int
+  - segundo : int
+  --
+  + <<create>> Tiempo()
+  + <<create>> Tiempo(hora : int, minuto : int, segundo : int)
+  + getHora() : int
+  + setHora(newHora : int) : void
+  + getMinuto() : int
+  + setMinuto(newMinuto : int) : void
+  + getSegundo() : int
+  + setSegundo(newSegundo : int) : void
+  + {static} esValido(hora : int, minuto : int, segundo : int) : bool
+  + aSegundos() : int
+  + {static} desdeSegundos(segundosDelDia : int) : Tiempo
+  + toString() : string
+  + {static} desdeTexto(texto : const string&) : optional<Tiempo>
+  + operator==(otro : const Tiempo&) : bool
+  + operator!=(otro : const Tiempo&) : bool
+  + operator<(otro : const Tiempo&) : bool
+  + operator<=(otro : const Tiempo&) : bool
+  + operator>(otro : const Tiempo&) : bool
+  + operator>=(otro : const Tiempo&) : bool
+}
+
+' ===================================================== Relaciones
+' Fila 1: InterfazConsola, ListaDoble<T>, Nodo<T>
+InterfazConsola "1" *-right- "4" ListaDoble : listaDocentes, listaNRC,\nlistaAsistencia, listaFranjas
+ListaDoble "1" *-right- "0..*" Nodo : cabeza / cola
+Nodo "0..1" -- "0..1" Nodo : siguiente / anterior
+
+' Fila 2: Persona y Docente. Indices de InterfazConsola y amistad.
+Persona <|-right- Docente
+InterfazConsola "0..1" o-down- "0..*" Docente : hashRefs\n(indice hash)
+InterfazConsola ..> Docente : <<friend>>\n(setEmail)
+
+' Fila 3: NRC y RegistroAsistencia
+NRC "0..*" -up-> "0..1" Docente : docente vigente
+RegistroAsistencia "0..*" -up-> "0..1" Docente : docente\n(quien marco)
+RegistroAsistencia "0..*" -left-> "0..1" NRC : nrc
+InterfazConsola "0..1" o-down- "0..*" RegistroAsistencia : bpRefs\n(indice B+)
+
+' Fila 4: FranjaHoraria, Tiempo y Fecha
+NRC "0..*" -down-> "0..1" FranjaHoraria : franjaHoraria
+NRC *-down- "0..*" Tiempo : histHoraInicio,\nhistHoraFin
+NRC *-down- "0..*" Fecha : fechaAsignacion (0..1),\nhistDesde, histHasta
+RegistroAsistencia *-down- "0..4" Tiempo : horaLogueo, horaSalida,\nhoraInicioClase, horaFinClase
+RegistroAsistencia *-down- "1" Fecha : fecha
+FranjaHoraria *-right- "2" Tiempo : horaInicio,\nhoraFin
+Tiempo -[hidden]right- Fecha
+FranjaHoraria *-down- "0..*" Fecha : fechas
+Fecha "0..*" -up-> "0..*" FranjaHoraria : franjaHorarias
+
+' ===================================================== Notas
+note left of NRC
+  <b>Codigo NRC</b>
+  * Los NRC nuevos se generan en orden desde NRC_INICIAL = 32500
+    hasta NRC_MAXIMO = 99999; si no quedan codigos, no se genera ninguno.
+  * validarCodigo acepta 10000..99999 (NRC_MINIMO) para leer datos antiguos.
+  <b>Asignacion</b>
+  * Disponible = sin docente vigente. liberar() quita docente, dias,
+    franja, aula y fecha de asignacion.
+  * Altas nuevas: aula obligatoria del catalogo (G404, G405, G406, G407,
+    Laboratorio 1) y solo franjas 1..4 (E12, E13). Un aula historica
+    (p. ej. A-101) se conserva al leer archivos y al reasignar.
+  * No retroactiva: vigenteEn(f) exige f >= fechaAsignacion.
+    Sin fechaAsignacion (dato antiguo) se acepta cualquier fecha.
+  * Un conflicto en la fecha de inicio se rechaza; las fechas no se mueven.
+  * {restriccion} un docente imparte como maximo TRES franjas por dia
+    de la semana (tres NRC distintos); se valida en cada fecha concreta.
+  <b>Historial</b> (vectores paralelos, sin clases ni struct)
+  * La posicion k es la asignacion terminada k: periodo [desde, hasta]
+    inclusive y sin superposicion. Si se reasigna el mismo dia, el nuevo
+    docente empieza al dia siguiente.
+  * asignacionEn(f): ASIGNACION_VIGENTE (-1), indice k o SIN_ASIGNACION (-2).
+end note
+
+note left of FranjaHoraria
+  <b>Franjas</b>: 1..4 asignables (07-09, 09-11, 11-13, 13-15);
+  5..7 (15-21) solo para leer datos e historial.
+  <b>Tolerancia de 10 minutos</b> (TOLERANCIA_POR_DEFECTO):
+  * Entrada: [inicio - 10 min, inicio + 10 min], extremos incluidos.
+    Ej.: 09:00 -> 08:50:00 .. 09:10:00
+  * Salida: [fin - 10 min, fin + 10 min], inclusivo.
+    Ej.: 11:00 -> 10:50:00 .. 11:10:00
+  * Una franja inactiva no permite marcar. Con tolerancia 0 no hay
+    ventana de salida.
+end note
+
+note right of RegistroAsistencia
+  Copia historica (cedula, codigo, materia, aula y horario
+  del dia marcado): al liberar o reasignar el NRC, las
+  marcaciones anteriores conservan su docente y horario.
+end note
+
+note left of InterfazConsola
+  <b>Persistencia</b>: si la carga omite o corrige lineas,
+  archivoProtegido = true y guardarDatos escribe en
+  rutaGuardado = <nombre>_recuperado.txt; el original no cambia.
+  <b>Altas</b>: la interfaz publica exige 6 datos y aula del
+  catalogo; registrarDocenteHeredado, registrarNRC y
+  asignarInterno(aulaHeredada = true) solo leen datos antiguos.
+  <b>Operadores no miembro</b> en los encabezados:
+  operator<<(ostream&, const X&) para Docente, NRC,
+  FranjaHoraria, Fecha, Tiempo y RegistroAsistencia.
+  <b>Funciones auxiliares</b> (namespaces, no son clases):
+  validacion, consola, texto, ordenamiento (Merge Sort, busqueda
+  binaria), mapa (aulas, Dijkstra, ruta alternativa) y reloj.
+end note
+@enduml

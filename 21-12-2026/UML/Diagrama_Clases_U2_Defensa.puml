@@ -1,0 +1,206 @@
+@startuml Diagrama_Clases_U2_Defensa
+' =====================================================================
+' Sistema de Control de Asistencia Docente - Allauca / Loza - Unidad 2
+' VERSION DE DEFENSA (exposicion). Actualizada el 20/12/2026.
+' Muestra los atributos y metodos principales de las DIEZ clases. Omite
+' getters, setters, constructores y detalles secundarios: la version
+' completa es Diagrama_Clases_U2.puml. No hay clases nuevas.
+' =====================================================================
+skinparam classAttributeIconSize 0
+skinparam dpi 150
+skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 110
+skinparam ranksep 70
+skinparam classFontSize 15
+skinparam classAttributeFontSize 13
+skinparam noteFontSize 12
+skinparam class {
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #999999
+}
+hide empty members
+
+class InterfazConsola {
+  - listaDocentes : ListaDoble<Docente>
+  - listaNRC : ListaDoble<NRC>
+  - listaAsistencia : ListaDoble<RegistroAsistencia>
+  - listaFranjas : ListaDoble<FranjaHoraria>
+  - siguienteCodigoNRC : int
+  - hashCabeza, hashSiguiente : vector<int>
+  - bpClaves, bpHijos : vector<vector<int>>
+  - archivoProtegido : bool
+  - rutaGuardado : string
+  --
+  + ejecutar() : void
+  + registrarDocente(cedula, nombre, apellidos, direccion, telefono, idCarnet) : Resultado
+  + generarNRC(materias) : Resultado
+  + asignarDocenteNRC(cedula, codigo, dias, idFranja, aula) : Resultado
+  + liberarNRC(cedula, codigo) : Resultado
+  + reasignarNRC(codigo, nuevaCedula) : Resultado
+  + registrarMarcacion(cedula, codigoNRC, tipo, fecha, hora) : Resultado
+  + docentesOrdenados(porApellidos) : vector<const Docente*>  [Merge Sort]
+  + buscarClasesPorHorario(fecha, horaInicio, ...) : void  [busqueda binaria]
+  + buscarDocenteHash(cedula) : const Docente*  [tabla hash]
+  + consultarAsistenciasBPlus(desde, hasta, materia) : vector  [arbol B+]
+  + historialAsignaciones(codigoNRC) : string
+  + guardarDatos() : bool
+  + cargarDatos() : void
+  - decidirCorreo(nuevo, prefijo, sufijo) : Resultado  [E08]
+  - conflictoEnFechasConcretas(cedula, candidato, inicio) : string
+  - protegerArchivoOriginal() : void
+  - flujoRutas() : void  [grafo y Dijkstra]
+}
+
+class "ListaDoble<T>" as ListaDoble {
+  - cabeza : Nodo<T>*
+  - cola : Nodo<T>*
+  - tamano : int
+  --
+  + insertar(dato : T) : void
+  + eliminar(dato : T) : bool
+  + buscar(dato : T) : Nodo<T>*
+  + imprimir() : void
+  + mostrarRecursivo(actual : Nodo<T>*) : void
+}
+
+class "Nodo<T>" as Nodo {
+  - docente : T
+  - siguiente : Nodo<T>*
+  - anterior : Nodo<T>*
+}
+
+abstract class Persona {
+  # cedula : string
+  # nombre : string
+  # apellidos : string
+  # direccion : string
+  # telefono : string
+  --
+  + {abstract} validarCedula() : bool
+  + validarNombre() : bool
+  + validarApellidos() : bool
+}
+
+class Docente {
+  - idCarnet : string
+  - email : string
+  - activo : bool
+  --
+  + validarCedula() : bool
+  + validarEmail() : bool
+  + generarCorreoInstitucional() : string
+  + {static} prefijosCorreo(nombres, apellidos) : vector<string>
+  + esHomonimoDe(otro : Docente) : bool
+}
+
+class NRC {
+  - nrc : int
+  - nombreMateria : string
+  - aula : string
+  - diasClase : vector<int>
+  - docente : Docente*
+  - franjaHoraria : FranjaHoraria*
+  - fechaAsignacion : optional<Fecha>
+  - histCedula, histAula, histDesde, histHasta, ... : vector  [historial]
+  + {static} NRC_INICIAL : int = 32500
+  --
+  + estaDisponible() : bool
+  + liberar() : void
+  + vigenteEn(fecha : Fecha) : bool
+  + terminarAsignacion(hasta, cedula, inicio, fin, idFranja) : void
+  + asignacionEn(fecha : Fecha) : int
+}
+
+class RegistroAsistencia {
+  - fecha : Fecha
+  - horaLogueo : optional<Tiempo>
+  - horaSalida : optional<Tiempo>
+  - estado : bool
+  - docente : Docente*
+  - nrc : NRC*
+  - cedulaDocente, materia, aula : string  [historico]
+  --
+  + marcarEntrada(hora : Tiempo) : bool
+  + marcarSalida(hora : Tiempo) : bool
+  + mismaClave(cedula, codigoNRC, fecha) : bool
+}
+
+class FranjaHoraria {
+  - idFranja : int
+  - horaInicio : Tiempo
+  - horaFin : Tiempo
+  - toleranciaMinutos : int = 10
+  - activo : bool
+  --
+  + validarVentanaEntrada(hora : Tiempo) : bool
+  + validarVentanaSalida(hora : Tiempo) : bool
+  + seSuperponeCon(otra : FranjaHoraria) : bool
+}
+
+class Fecha {
+  - dia : int
+  - mes : int
+  - anio : int
+  --
+  + diaSemana() : int
+  + esFeriado() : bool
+  + esLaborable() : bool
+  + siguienteDiaHabil() : optional<Fecha>
+}
+
+class Tiempo {
+  - hora : int
+  - minuto : int
+  - segundo : int
+  --
+  + aSegundos() : int
+}
+
+' ----------------------------------------------------------- Relaciones
+InterfazConsola "1" *-right- "4" ListaDoble : listas de datos
+ListaDoble "1" *-right- "0..*" Nodo : cabeza / cola
+Nodo "0..1" -- "0..1" Nodo : siguiente / anterior
+
+Docente -left-|> Persona
+InterfazConsola "0..1" o-down- "0..*" Docente : indice hash
+InterfazConsola "0..1" o-down- "0..*" RegistroAsistencia : indice B+
+
+NRC "0..*" -up-> "0..1" Docente : docente vigente
+RegistroAsistencia "0..*" -up-> "0..1" Docente : quien marco
+RegistroAsistencia "0..*" -left-> "0..1" NRC : nrc
+
+NRC "0..*" -down-> "0..1" FranjaHoraria : franja
+NRC *-down- "0..*" Fecha : asignacion e historial
+RegistroAsistencia *-down- "1" Fecha
+RegistroAsistencia *-down- "0..4" Tiempo
+FranjaHoraria *-- "2" Tiempo : inicio, fin
+FranjaHoraria "0..*" -right- "0..*" Fecha : fechas
+Fecha -[hidden]right- Tiempo
+
+' ----------------------------------------------------------- Notas
+note left of NRC
+  NRC nuevos desde 32500 (hasta 99999).
+  Aula del catalogo: G404..G407, Laboratorio 1.
+  Asignacion no retroactiva; historial sin
+  superposicion. Maximo 3 franjas por dia
+  por docente.
+end note
+
+note bottom of FranjaHoraria
+  Franjas 1..4 (07:00 a 15:00).
+  Tolerancia de 10 minutos:
+  entrada inicio -10 / +10 min,
+  salida fin -10 / +10 min, inclusive.
+end note
+
+note right of RegistroAsistencia
+  Guarda una copia historica de la clase:
+  reasignar el NRC no cambia marcaciones.
+end note
+@enduml

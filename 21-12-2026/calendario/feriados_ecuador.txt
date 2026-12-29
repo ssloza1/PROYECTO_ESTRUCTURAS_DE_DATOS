@@ -1,0 +1,72 @@
+# Calendario NACIONAL de dias de descanso obligatorio de Ecuador (sin fiestas locales).
+# Formato UTF-8, campos separados por '|'. Ver docs/Calendario_Feriados.md para fuentes y actualizacion.
+# Un anio solo se considera cubierto si aparece en [COBERTURA]. Fechas fuera de cobertura
+# NO se certifican como laborables.
+[COBERTURA]
+# anio|estado (verificado / programado)|fuente principal
+2026|verificado|Calendario del Viceministerio de Turismo 2026-2030 + Decretos Ejecutivos 249, 354, 431 y 507 de 2026
+2027|programado|Calendario del Viceministerio de Produccion, Industria y Turismo 2027 (sujeto a decretos posteriores)
+2028|programado|Calendario 2026-2030 del Viceministerio de Turismo (01/09/2025), segun prensa; sujeto a decretos
+2029|programado|Calendario 2026-2030 del Viceministerio de Turismo (01/09/2025), segun prensa; sujeto a decretos
+2030|programado|Calendario 2026-2030 del Viceministerio de Turismo (01/09/2025), segun prensa; sujeto a decretos
+[FERIADOS]
+# fechaEfectiva|fechaOriginal (- si no hay traslado)|nombre|base
+01/01/2026|-|Año Nuevo|Ley (no trasladable)
+02/01/2026|-|Descanso obligatorio por Año Nuevo|Decreto Ejecutivo 249 (no recuperable)
+16/02/2026|-|Carnaval (lunes)|Ley
+17/02/2026|-|Carnaval (martes)|Ley
+03/04/2026|-|Viernes Santo|Ley
+30/04/2026|-|Suspensión nacional de la jornada|Decreto Ejecutivo 354 (no recuperable)
+01/05/2026|-|Día del Trabajo|Ley
+25/05/2026|24/05/2026|Batalla de Pichincha|Ley (domingo trasladado a lunes)
+26/06/2026|-|Suspensión nacional de la jornada|Decreto Ejecutivo 431 (no recuperable)
+10/08/2026|-|Primer Grito de Independencia|Ley
+09/10/2026|-|Independencia de Guayaquil|Ley
+02/11/2026|-|Dia de los Difuntos|Ley
+03/11/2026|-|Independencia de Cuenca|Ley
+20/11/2026|-|Suspensión nacional de la jornada|Decreto Ejecutivo 507 (no recuperable)
+25/12/2026|-|Navidad|Ley (no trasladable)
+01/01/2027|-|Año Nuevo|Ley (no trasladable)
+08/02/2027|-|Carnaval (lunes)|Ley
+09/02/2027|-|Carnaval (martes)|Ley
+26/03/2027|-|Viernes Santo|Ley
+30/04/2027|01/05/2027|Día del Trabajo|Ley (sábado trasladado a viernes)
+24/05/2027|-|Batalla de Pichincha|Ley
+09/08/2027|10/08/2027|Primer Grito de Independencia|Ley (martes trasladado a lunes)
+08/10/2027|09/10/2027|Independencia de Guayaquil|Ley (sábado trasladado a viernes)
+01/11/2027|03/11/2027|Independencia de Cuenca|Calendario oficial 2027 (traslado publicado)
+02/11/2027|-|Dia de los Difuntos|Ley
+25/12/2027|-|Navidad|Ley (no trasladable; cae en sábado)
+01/01/2028|-|Año Nuevo|Ley (no trasladable; cae en sábado)
+28/02/2028|-|Carnaval (lunes)|Ley
+29/02/2028|-|Carnaval (martes)|Ley
+14/04/2028|-|Viernes Santo|Ley
+01/05/2028|-|Día del Trabajo|Ley
+26/05/2028|24/05/2028|Batalla de Pichincha|Calendario 2026-2030 (miércoles trasladado a viernes)
+11/08/2028|10/08/2028|Primer Grito de Independencia|Calendario 2026-2030 (jueves trasladado a viernes)
+09/10/2028|-|Independencia de Guayaquil|Ley
+02/11/2028|-|Dia de los Difuntos|Ley
+03/11/2028|-|Independencia de Cuenca|Ley
+25/12/2028|-|Navidad|Ley (no trasladable)
+01/01/2029|-|Año Nuevo|Ley (no trasladable)
+12/02/2029|-|Carnaval (lunes)|Ley
+13/02/2029|-|Carnaval (martes)|Ley
+30/03/2029|-|Viernes Santo|Ley
+30/04/2029|01/05/2029|Día del Trabajo|Calendario 2026-2030 (martes trasladado a lunes)
+25/05/2029|24/05/2029|Batalla de Pichincha|Calendario 2026-2030 (jueves trasladado a viernes)
+10/08/2029|-|Primer Grito de Independencia|Ley
+09/10/2029|-|Independencia de Guayaquil|PENDIENTE: publicado sin traslado; no confirmado con fuente oficial
+01/11/2029|02/11/2029|Dia de los Difuntos|Calendario 2026-2030 (traslado publicado)
+02/11/2029|03/11/2029|Independencia de Cuenca|Calendario 2026-2030 (sábado trasladado a viernes)
+25/12/2029|-|Navidad|Ley (no trasladable)
+01/01/2030|-|Año Nuevo|Ley (no trasladable)
+04/03/2030|-|Carnaval (lunes)|Ley
+05/03/2030|-|Carnaval (martes)|Ley
+19/04/2030|-|Viernes Santo|Ley
+03/05/2030|01/05/2030|Día del Trabajo|Calendario 2026-2030 (miércoles trasladado a viernes)
+24/05/2030|-|Batalla de Pichincha|Ley
+09/08/2030|10/08/2030|Primer Grito de Independencia|Calendario 2026-2030 (sábado trasladado a viernes)
+11/10/2030|09/10/2030|Independencia de Guayaquil|Calendario 2026-2030 (miércoles trasladado a viernes)
+01/11/2030|02/11/2030|Dia de los Difuntos|Calendario 2026-2030 (sábado trasladado a viernes)
+04/11/2030|03/11/2030|Independencia de Cuenca|Calendario 2026-2030 (domingo trasladado a lunes)
+25/12/2030|-|Navidad|Ley (no trasladable)

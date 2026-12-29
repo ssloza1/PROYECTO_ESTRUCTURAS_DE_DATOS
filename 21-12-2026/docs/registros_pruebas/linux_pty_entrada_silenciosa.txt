@@ -1,0 +1,93 @@
+=== menu: '1\r'
+1
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+Seleccione una opción: 
+=== registrar: '1\r'
+1
+
+========== REGISTRAR DOCENTE ==========
+  Escriba 0 o cancelar para volver sin guardar.
+
+DATOS PERSONALES
+Cédula: 
+=== cedula con basura: '17a0-0000.27\r'
+170000027
+  Cédula incorrecta. Revise los 10 dígitos e intente de nuevo.
+Cédula: 
+=== cedula valida: '1700000027\r'
+1700000027
+Nombres: 
+=== nombres con cifras y simbolos: 'Steven123 #sOLis\r'
+Steven sOLis
+Apellidos: 
+=== apellidos con backspace utf8: 'Ñúñez\x7f\x7fez Vega\r'
+Ñúñez  ez Vega
+Dirección: 
+=== direccion: 'Quito\r'
+Quito
+Teléfono: 
+=== telefono: exceso invisible y backspace: '0991234567999\x7f5\r'
+0991234567 5
+
+DATOS INSTITUCIONALES
+Carné: L0040
+=== carne con signo: '-12\r'
+12
+  Escriba los 4 dígitos que siguen a L0040 (por ejemplo, 1245).
+Carné: L0040
+=== carne: '0001\r'
+0001
+Correo: snunez@espe.edu.ec (generado automáticamente)
+Estado: ACTIVO
+
+  Se registrará a Steven Solis Ñúñez Vega.
+¿Confirmar registro? (s/n, 0 para volver): 
+=== confirma: 's\r'
+s
+  [OK] Docente registrado correctamente. Correo institucional: snunez@espe.edu.ec. Aún no tiene NRC
+      asignados.
+
+------------------------------------------------------------------
+   Docentes, NRC y horarios
+------------------------------------------------------------------
+   1. Registrar docente
+   2. Actualizar datos del docente
+   3. Eliminar o desactivar docente
+   4. Generar NRC
+   5. Asignar un NRC a un docente
+   6. Liberar NRC
+   7. Administrar franjas horarias
+   0. Volver
+Seleccione una opción: 
+=== volver: '0\r'
+0
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 21:34:46 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+=== salir: '0\r'
+0
+  Datos guardados en /tmp/ptydatos.txt. Hasta luego.
+
+--- registro guardado:
+1700000027|Steven Solis|Ñúñez Vega|Quito|0991234565|L00400001|snunez@espe.edu.ec|1

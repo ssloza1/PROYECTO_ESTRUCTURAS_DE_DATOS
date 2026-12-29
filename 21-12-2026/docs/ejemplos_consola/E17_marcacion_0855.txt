@@ -1,0 +1,101 @@
+Ejemplo real generado con el programa (reloj fijo 16/12/2026 08:55:00, ancho 100 columnas, datos ficticios).
+
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 16/12/2026 08:55:00 (Miércoles)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 2
+
+------------------------------------------------------------------
+   Asistencia
+------------------------------------------------------------------
+   1. Registrar entrada
+   2. Registrar salida
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 2
+
+  Registrar salida · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Ingrese su cédula: 1700000027
+------------------------------------------------------------------
+  Docente : Fernando Solis
+  Cédula  : 1700000027
+  Correo  : fsolis@espe.edu.ec
+  Estado  : ACTIVO
+
+  NRC asignados:
+  NRC 32500 · Estructura de Datos
+    Vigente desde 14/12/2026
+    Lun, Mié, Vie · 09:00-11:00 · G404
+  NRC 32501 · Estructura de Datos
+    Vigente desde 14/12/2026
+    Lun, Mié, Vie · 07:00-09:00 · G405
+  NRC 32502 · POO
+    Vigente desde 14/12/2026
+    Lun, Mar, Mié, Jue · 11:00-13:00 · G406
+  Clase habilitada: NRC 32501 · Estructura de Datos · 07:00-09:00
+  ¿Registrar su salida en este NRC? (s/n, 0 para volver): s
+  Salida registrada: 16/12/2026 08:55:00 | NRC 32501 Estructura de Datos (07:00-09:00). Asistencia
+      completa. Entrada: 07:00:00. Salida: 08:55:00.
+
+------------------------------------------------------------------
+   Asistencia
+------------------------------------------------------------------
+   1. Registrar entrada
+   2. Registrar salida
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 1
+
+  Registrar entrada · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Ingrese su cédula: 1700000027
+------------------------------------------------------------------
+  Docente : Fernando Solis
+  Cédula  : 1700000027
+  Correo  : fsolis@espe.edu.ec
+  Estado  : ACTIVO
+
+  NRC asignados:
+  NRC 32500 · Estructura de Datos
+    Vigente desde 14/12/2026
+    Lun, Mié, Vie · 09:00-11:00 · G404
+  NRC 32501 · Estructura de Datos
+    Vigente desde 14/12/2026
+    Lun, Mié, Vie · 07:00-09:00 · G405
+  NRC 32502 · POO
+    Vigente desde 14/12/2026
+    Lun, Mar, Mié, Jue · 11:00-13:00 · G406
+  Clase habilitada: NRC 32500 · Estructura de Datos · 09:00-11:00
+  ¿Registrar su entrada en este NRC? (s/n, 0 para volver): s
+  Entrada registrada: 16/12/2026 08:55:00 | NRC 32500 Estructura de Datos (09:00-11:00). Recuerde
+      registrar su salida al finalizar la clase.
+
+------------------------------------------------------------------
+   Asistencia
+------------------------------------------------------------------
+   1. Registrar entrada
+   2. Registrar salida
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 0
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 16/12/2026 08:55:00 (Miércoles)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 0
+
+  Datos guardados en datos_demo.txt. Hasta luego.

@@ -1,0 +1,8 @@
+== MinGW-w64 (compilacion cruzada en Ubuntu; NO se ejecuto en Windows)
+x86_64-w64-mingw32-g++ (GCC) 13-posix
+asistencia.exe: codigo 0
+pruebas.exe: codigo 0
+-rwxr-xr-x 1 root root 3895098 Dec 20 21:33 asistencia.exe
+-rwxr-xr-x 1 root root 4819043 Dec 20 21:34 pruebas.exe
+/tmp/win/asistencia.exe: PE32+ executable (console) x86-64, for MS Windows, 19 sections
+/tmp/win/pruebas.exe:    PE32+ executable (console) x86-64, for MS Windows, 19 sections

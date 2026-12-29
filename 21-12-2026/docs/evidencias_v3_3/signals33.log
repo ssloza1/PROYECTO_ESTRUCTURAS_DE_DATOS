@@ -1,0 +1,6 @@
+[OK] Ctrl+C en el menu principal: terminado por señal 2; datos sin cambios
+[OK] Ctrl+C a mitad del registro de un docente: terminado por señal 2; no quedo registro a medias
+[OK] Ctrl+Z, SIGCONT y salida normal: Ctrl+Z: ignorado por el nucleo (grupo huerfano, sin shell); tras SIGCONT y opcion 0: termino con codigo 0
+[OK] SIGTERM en el menu: terminado por señal 15; datos sin cambios
+[OK] SIGHUP (cierre de la terminal): terminado por señal 1
+==== SEÑALES: 5 aprobadas, 0 fallidas ====

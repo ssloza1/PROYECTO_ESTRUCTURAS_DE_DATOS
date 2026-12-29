@@ -1,0 +1,327 @@
+== Pruebas R1-R5 compiladas contra el codigo fuente RECIBIDO (ALLAUCA_LOZA_U2_CORREGIDO.zip, sha256 e751f089...2d82), sin ningun cambio en src/.
+== Ubuntu 24.04, g++ 13.3, 20/12/2026. Datos ficticios. Las lineas [META]/[DOCENTES]... son el contenido real que dejo el programa en el archivo.
+
+    FALLO tests/test_auditoria_independiente.cpp:120: leer(ruta) == danado: obtenido [# Sistema de Control de Asistencia Docente - datos persistentes (UTF-8)
+# No editar mientras el programa esta abierto. Campos separados por '|'.
+[META]
+version|3
+siguienteNRC|32504
+[DOCENTES]
+# cedula|nombre|apellidos|direccion|telefono|idCarnet|email|activo
+1700000027|Fernando|Solis||||fsolis@espe.edu.ec|1
+1700000035|Ana|Bravo||||abravo@espe.edu.ec|1
+[FRANJAS]
+# idFranja|horaInicio|horaFin|toleranciaMinutos|activo
+1|07:00:00|09:00:00|10|1
+2|09:00:00|11:00:00|10|1
+3|11:00:00|13:00:00|10|1
+4|13:00:00|15:00:00|10|1
+5|15:00:00|17:00:00|10|1
+6|17:00:00|19:00:00|10|1
+7|19:00:00|21:00:00|10|1
+[NRC]
+# nrc|nombreMateria|aula|dias(1=lun..5=vie)|cedulaDocente(- = disponible)|idFranja(-)|fechaAsignacion(- = desconocida)
+32500|Estructura de Datos|A-101|1,3,5|1700000027|2|17/12/2026
+32501|Estructura de Datos|A-102|1,3,5|1700000027|1|17/12/2026
+32502|Poo|A-103|1,2,3,4|1700000027|3|17/12/2026
+32503|Fundamentos de Programacion|A-104|5|1700000027|3|17/12/2026
+[HISTORIAL_NRC]
+# nrc|cedulaDocente|materia|aula|dias|idFranja|horaInicio|horaFin|desde(- = desconocida)|hasta  (periodos inclusive)
+[ASISTENCIAS]
+# cedula|nrc|fecha|horaEntrada(-)|horaSalida(-)|estado|materia|aula|horaInicioClase(-)|horaFinClase(-)
+1700000027|32501|18/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|18/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32503|18/12/2026|11:00:00|12:55:00|1|Fundamentos de Programacion|A-104|11:00:00|13:00:00
+1700000027|32501|21/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|21/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|21/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|22/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32501|23/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|23/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|23/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|24/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+] esperado [[META]
+version|3
+siguienteNRC|32504
+[DOCENTES]
+1700000027|Fernando|Solis||||fsolis@espe.edu.ec|1
+1700000035|Ana|Bravo||||abravo@espe.edu.ec|1
+[FRANJAS]
+1|07:00:00|09:00:00|10|1
+2|09:00:00|11:00:00|10|1
+3|11:00:00|13:00:00|10|1
+4|13:00:00|15:00:00|10|1
+5|15:00:00|17:00:00|10|1
+6|17:00:00|19:00:00|10|1
+7|19:00:00|21:00:00|10|1
+[NRC]
+32500|Estructura de Datos|A-101|1,3,5|1700000027|2|17/12/2026
+32501|Estructura de Datos|A-102|1,3,5|1700000027|1|17/12/2026
+32502|Poo|A-103|1,2,3,4|1700000027|3|17/12/2026
+32503|Fundamentos de Programacion|A-104|5|1700000027|3|17/12/2026
+[HISTORIAL_NRC]
+[ASISTENCIAS]
+1700000027|32501|18/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|18/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32503|18/12/2026|11:00:00|12:55:00|1|Fundamentos de Programacion|A-104|11:00:00|13:00:00
+1700000027|32501|21/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|21/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|21/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|22/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32501|23/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|23/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|23/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|24/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|99999|xx/12/2026|basura
+]
+    FALLO tests/test_auditoria_independiente.cpp:120: leer(ruta) == danado: obtenido [# Sistema de Control de Asistencia Docente - datos persistentes (UTF-8)
+# No editar mientras el programa esta abierto. Campos separados por '|'.
+[META]
+version|3
+siguienteNRC|32504
+[DOCENTES]
+# cedula|nombre|apellidos|direccion|telefono|idCarnet|email|activo
+1700000027|Fernando|Solis||||fsolis@espe.edu.ec|1
+1700000035|Ana|Bravo||||abravo@espe.edu.ec|1
+1700000050|Steven|Solis|Quito|0991234567|L00400050|ssolis@espe.edu.ec|1
+[FRANJAS]
+# idFranja|horaInicio|horaFin|toleranciaMinutos|activo
+1|07:00:00|09:00:00|10|1
+2|09:00:00|11:00:00|10|1
+3|11:00:00|13:00:00|10|1
+4|13:00:00|15:00:00|10|1
+5|15:00:00|17:00:00|10|1
+6|17:00:00|19:00:00|10|1
+7|19:00:00|21:00:00|10|1
+[NRC]
+# nrc|nombreMateria|aula|dias(1=lun..5=vie)|cedulaDocente(- = disponible)|idFranja(-)|fechaAsignacion(- = desconocida)
+32500|Estructura de Datos|A-101|1,3,5|1700000027|2|17/12/2026
+32501|Estructura de Datos|A-102|1,3,5|1700000027|1|17/12/2026
+32502|Poo|A-103|1,2,3,4|1700000027|3|17/12/2026
+32503|Fundamentos de Programacion|A-104|5|1700000027|3|17/12/2026
+[HISTORIAL_NRC]
+# nrc|cedulaDocente|materia|aula|dias|idFranja|horaInicio|horaFin|desde(- = desconocida)|hasta  (periodos inclusive)
+[ASISTENCIAS]
+# cedula|nrc|fecha|horaEntrada(-)|horaSalida(-)|estado|materia|aula|horaInicioClase(-)|horaFinClase(-)
+1700000027|32501|18/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|18/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32503|18/12/2026|11:00:00|12:55:00|1|Fundamentos de Programacion|A-104|11:00:00|13:00:00
+1700000027|32501|21/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|21/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|21/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|22/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32501|23/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|23/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|23/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|24/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+] esperado [[META]
+version|3
+siguienteNRC|32504
+[DOCENTES]
+1700000027|Fernando|Solis||||fsolis@espe.edu.ec|1
+1700000035|Ana|Bravo||||abravo@espe.edu.ec|1
+[FRANJAS]
+1|07:00:00|09:00:00|10|1
+2|09:00:00|11:00:00|10|1
+3|11:00:00|13:00:00|10|1
+4|13:00:00|15:00:00|10|1
+5|15:00:00|17:00:00|10|1
+6|17:00:00|19:00:00|10|1
+7|19:00:00|21:00:00|10|1
+[NRC]
+32500|Estructura de Datos|A-101|1,3,5|1700000027|2|17/12/2026
+32501|Estructura de Datos|A-102|1,3,5|1700000027|1|17/12/2026
+32502|Poo|A-103|1,2,3,4|1700000027|3|17/12/2026
+32503|Fundamentos de Programacion|A-104|5|1700000027|3|17/12/2026
+[HISTORIAL_NRC]
+[ASISTENCIAS]
+1700000027|32501|18/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|18/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32503|18/12/2026|11:00:00|12:55:00|1|Fundamentos de Programacion|A-104|11:00:00|13:00:00
+1700000027|32501|21/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|21/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|21/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|22/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32501|23/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|23/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|23/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|24/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|99999|xx/12/2026|basura
+]
+    FALLO tests/test_auditoria_independiente.cpp:126: CHECK(r.consultarDocente("1700000050") != nullptr)
+    FALLO tests/test_auditoria_independiente.cpp:127: r.getListaAsistencia().getTamano() == 11: obtenido [0] esperado [11]
+    FALLO tests/test_auditoria_independiente.cpp:120: leer(ruta) == danado: obtenido [# Sistema de Control de Asistencia Docente - datos persistentes (UTF-8)
+# No editar mientras el programa esta abierto. Campos separados por '|'.
+[META]
+version|3
+siguienteNRC|32504
+[DOCENTES]
+# cedula|nombre|apellidos|direccion|telefono|idCarnet|email|activo
+1700000027|Fernando|Solis||||fsolis@espe.edu.ec|1
+1700000035|Ana|Bravo||||abravo@espe.edu.ec|1
+1700000050|Steven|Solis|Quito|0991234567|L00400050|ssolis@espe.edu.ec|1
+[FRANJAS]
+# idFranja|horaInicio|horaFin|toleranciaMinutos|activo
+1|07:00:00|09:00:00|10|1
+2|09:00:00|11:00:00|10|1
+3|11:00:00|13:00:00|10|1
+4|13:00:00|15:00:00|10|1
+5|15:00:00|17:00:00|10|1
+6|17:00:00|19:00:00|10|1
+7|19:00:00|21:00:00|10|1
+[NRC]
+# nrc|nombreMateria|aula|dias(1=lun..5=vie)|cedulaDocente(- = disponible)|idFranja(-)|fechaAsignacion(- = desconocida)
+32500|Estructura de Datos|A-101|1,3,5|1700000027|2|17/12/2026
+32501|Estructura de Datos|A-102|1,3,5|1700000027|1|17/12/2026
+32502|Poo|A-103|1,2,3,4|1700000027|3|17/12/2026
+32503|Fundamentos de Programacion|A-104|5|1700000027|3|17/12/2026
+[HISTORIAL_NRC]
+# nrc|cedulaDocente|materia|aula|dias|idFranja|horaInicio|horaFin|desde(- = desconocida)|hasta  (periodos inclusive)
+[ASISTENCIAS]
+# cedula|nrc|fecha|horaEntrada(-)|horaSalida(-)|estado|materia|aula|horaInicioClase(-)|horaFinClase(-)
+1700000027|32501|18/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|18/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32503|18/12/2026|11:00:00|12:55:00|1|Fundamentos de Programacion|A-104|11:00:00|13:00:00
+1700000027|32501|21/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|21/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|21/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|22/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32501|23/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|23/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|23/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|24/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+] esperado [[META]
+version|3
+siguienteNRC|32504
+[DOCENTES]
+1700000027|Fernando|Solis||||fsolis@espe.edu.ec|1
+1700000035|Ana|Bravo||||abravo@espe.edu.ec|1
+[FRANJAS]
+1|07:00:00|09:00:00|10|1
+2|09:00:00|11:00:00|10|1
+3|11:00:00|13:00:00|10|1
+4|13:00:00|15:00:00|10|1
+5|15:00:00|17:00:00|10|1
+6|17:00:00|19:00:00|10|1
+7|19:00:00|21:00:00|10|1
+[NRC]
+32500|Estructura de Datos|A-101|1,3,5|1700000027|2|17/12/2026
+32501|Estructura de Datos|A-102|1,3,5|1700000027|1|17/12/2026
+32502|Poo|A-103|1,2,3,4|1700000027|3|17/12/2026
+32503|Fundamentos de Programacion|A-104|5|1700000027|3|17/12/2026
+[HISTORIAL_NRC]
+[ASISTENCIAS]
+1700000027|32501|18/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|18/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32503|18/12/2026|11:00:00|12:55:00|1|Fundamentos de Programacion|A-104|11:00:00|13:00:00
+1700000027|32501|21/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|21/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|21/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|22/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32501|23/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|23/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|23/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|24/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|99999|xx/12/2026|basura
+]
+    FALLO tests/test_auditoria_independiente.cpp:126: CHECK(r.consultarDocente("1700000050") != nullptr)
+    FALLO tests/test_auditoria_independiente.cpp:127: r.getListaAsistencia().getTamano() == 11: obtenido [0] esperado [11]
+    FALLO tests/test_auditoria_independiente.cpp:120: leer(ruta) == danado: obtenido [# Sistema de Control de Asistencia Docente - datos persistentes (UTF-8)
+# No editar mientras el programa esta abierto. Campos separados por '|'.
+[META]
+version|3
+siguienteNRC|32504
+[DOCENTES]
+# cedula|nombre|apellidos|direccion|telefono|idCarnet|email|activo
+1700000027|Fernando|Solis||||fsolis@espe.edu.ec|1
+1700000035|Ana|Bravo||||abravo@espe.edu.ec|1
+[FRANJAS]
+# idFranja|horaInicio|horaFin|toleranciaMinutos|activo
+1|07:00:00|09:00:00|10|1
+2|09:00:00|11:00:00|10|1
+3|11:00:00|13:00:00|10|1
+4|13:00:00|15:00:00|10|1
+5|15:00:00|17:00:00|10|1
+6|17:00:00|19:00:00|10|1
+7|19:00:00|21:00:00|10|1
+[NRC]
+# nrc|nombreMateria|aula|dias(1=lun..5=vie)|cedulaDocente(- = disponible)|idFranja(-)|fechaAsignacion(- = desconocida)
+32500|Estructura de Datos|A-101|1,3,5|1700000027|2|17/12/2026
+32501|Estructura de Datos|A-102|1,3,5|1700000027|1|17/12/2026
+32502|Poo|A-103|1,2,3,4|1700000027|3|17/12/2026
+32503|Fundamentos de Programacion|A-104|5|1700000027|3|17/12/2026
+[HISTORIAL_NRC]
+# nrc|cedulaDocente|materia|aula|dias|idFranja|horaInicio|horaFin|desde(- = desconocida)|hasta  (periodos inclusive)
+[ASISTENCIAS]
+# cedula|nrc|fecha|horaEntrada(-)|horaSalida(-)|estado|materia|aula|horaInicioClase(-)|horaFinClase(-)
+1700000027|32501|18/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|18/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32503|18/12/2026|11:00:00|12:55:00|1|Fundamentos de Programacion|A-104|11:00:00|13:00:00
+1700000027|32501|21/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|21/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|21/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|22/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32501|23/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|23/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|23/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|24/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+] esperado [[META]
+version|3
+siguienteNRC|32504
+[DOCENTES]
+1700000027|Fernando|Solis||||fsolis@espe.edu.ec|1
+1700000035|Ana|Bravo||||abravo@espe.edu.ec|1
+[FRANJAS]
+1|07:00:00|09:00:00|10|1
+2|09:00:00|11:00:00|10|1
+3|11:00:00|13:00:00|10|1
+4|13:00:00|15:00:00|10|1
+5|15:00:00|17:00:00|10|1
+6|17:00:00|19:00:00|10|1
+7|19:00:00|21:00:00|10|1
+[NRC]
+32500|Estructura de Datos|A-101|1,3,5|1700000027|2|17/12/2026
+32501|Estructura de Datos|A-102|1,3,5|1700000027|1|17/12/2026
+32502|Poo|A-103|1,2,3,4|1700000027|3|17/12/2026
+32503|Fundamentos de Programacion|A-104|5|1700000027|3|17/12/2026
+[HISTORIAL_NRC]
+[ASISTENCIAS]
+1700000027|32501|18/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|18/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32503|18/12/2026|11:00:00|12:55:00|1|Fundamentos de Programacion|A-104|11:00:00|13:00:00
+1700000027|32501|21/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|21/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|21/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|22/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32501|23/12/2026|07:00:00|08:55:00|1|Estructura de Datos|A-102|07:00:00|09:00:00
+1700000027|32500|23/12/2026|09:00:00|10:55:00|1|Estructura de Datos|A-101|09:00:00|11:00:00
+1700000027|32502|23/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|32502|24/12/2026|11:00:00|12:55:00|1|Poo|A-103|11:00:00|13:00:00
+1700000027|99999|xx/12/2026|basura
+]
+[FALLA] R1_carga_parcial_protege_el_original_en_todas_las_salidas
+[ OK ] R1_archivo_valido_se_sigue_guardando_en_su_ruta
+    FALLO tests/test_auditoria_independiente.cpp:168: d->getDireccion() == std::string(""): obtenido [Puembo] esperado []
+    FALLO tests/test_auditoria_independiente.cpp:168: d->getDireccion() == std::string(""): obtenido [Puembo] esperado []
+[FALLA] R2_actualizar_docente_inactivo_cancelar_no_graba_nada
+    FALLO tests/test_auditoria_independiente.cpp:198: r.consultarDocente("1700000084")->getEmail() == std::string("anasolisa@espe.edu.ec"): obtenido [anasolis1@espe.edu.ec] esperado [anasolisa@espe.edu.ec]
+    FALLO tests/test_auditoria_independiente.cpp:199: r.consultarDocente("1700000092")->getEmail() == std::string("anasolisa1@espe.edu.ec"): obtenido [anasolis2@espe.edu.ec] esperado [anasolisa1@espe.edu.ec]
+    FALLO tests/test_auditoria_independiente.cpp:204: CHECK(e.find_first_of("0123456789") == std::string::npos)
+[FALLA] R3_correo_sin_numero_para_nombres_distintos_que_agotan_letras
+    FALLO tests/test_auditoria_independiente.cpp:223: CHECK(t.find("[G404]------- 25 -------[G405]------- 60 -------[G406]") != std::string::npos)
+    FALLO tests/test_auditoria_independiente.cpp:224: CHECK(t.find("[Laboratorio 1]") != std::string::npos)
+    FALLO tests/test_auditoria_independiente.cpp:225: CHECK(t.find("[Pasillo]") != std::string::npos)
+    FALLO tests/test_auditoria_independiente.cpp:226: CHECK(t.find("[G407]") != std::string::npos)
+    FALLO tests/test_auditoria_independiente.cpp:227: CHECK(t.find("+------- 80 --------[Entrada]-------- 50 -------+") != std::string::npos)
+    FALLO tests/test_auditoria_independiente.cpp:229: CHECK(t.find("[G404]******* 25 *******[G405]") != std::string::npos)
+    FALLO tests/test_auditoria_independiente.cpp:230: CHECK(t.find("[Laboratorio 1]oooo 30 oooo[Pasillo]") != std::string::npos)
+    FALLO tests/test_auditoria_independiente.cpp:231: CHECK(t.find("@ 35 m") != std::string::npos)
+    FALLO tests/test_auditoria_independiente.cpp:232: CHECK(t.find("* ruta mínima") != std::string::npos)
+[FALLA] R5_mapa_dibuja_vertices_aristas_y_ruta_marcada
+    FALLO tests/test_auditoria_independiente.cpp:255: CHECK(!s.asignarDocenteNRC("1700000035", 32504, { 2 }, 4, "").exito)
+    FALLO tests/test_auditoria_independiente.cpp:258: CHECK(s.consultarNRC(32504)->estaDisponible())
+    FALLO tests/test_auditoria_independiente.cpp:259: CHECK(s.asignarDocenteNRC("1700000035", 32504, { 2 }, 4, "laboratorio 1").exito)
+    FALLO tests/test_auditoria_independiente.cpp:260: s.consultarNRC(32504)->getAula() == std::string("Laboratorio 1"): obtenido [] esperado [Laboratorio 1]
+[FALLA] R4_interfaz_publica_exige_aula_del_catalogo_y_conserva_la_historica_al_reasignar
+
+==== RESUMEN: 1 pruebas aprobadas, 5 fallidas, 67 comprobaciones ====

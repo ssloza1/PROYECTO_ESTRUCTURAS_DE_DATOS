@@ -1,0 +1,65 @@
+bin/reloj ev/09_91000.txt 21 91000
+Entradas
+2
+2
+1700000027
+s
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 21/12/2026 09:10:00 (Lunes)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia
+------------------------------------------------------------------
+   1. Registrar entrada
+   2. Registrar salida
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Registrar salida · 0 o cancelar: volver. Salir: guardar y cerrar.
+  Ingrese su cédula: ------------------------------------------------------------------
+  Docente : Fernando Solis
+  Cédula  : 1700000027
+  Correo  : fsolis@espe.edu.ec
+  Estado  : ACTIVO
+
+  NRC asignados:
+   NRC   Materia             Días          Franja      Aula Estado
+   -----------------------------------------------------------------------------
+   32500 Estructura de Datos Lun, Mié, Vie 07:00-09:00 G404 Vigente desde
+                                                            20/12/2026
+  Clase habilitada: NRC 32500 · Estructura de Datos · 07:00-09:00
+  ¿Registrar su salida en este NRC? (s/n, 0 para volver):   Salida registrada: 21/12/2026 09:10:00 | NRC 32500 Estructura de Datos
+      (07:00-09:00). Asistencia incompleta. Entrada: No registrada.
+
+------------------------------------------------------------------
+   Asistencia
+------------------------------------------------------------------
+   1. Registrar entrada
+   2. Registrar salida
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 21/12/2026 09:10:00 (Lunes)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/09_91000.txt. Hasta luego.

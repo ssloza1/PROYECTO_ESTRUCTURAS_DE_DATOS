@@ -1,0 +1,103 @@
+Ejemplo real generado con el programa (reloj fijo 18/12/2026 10:00:00, ancho 100 columnas, datos ficticios).
+
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 18/12/2026 10:00:00 (Viernes)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 4
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 7
+
+  Mapa de ejemplo (ficticio) · Distancias en metros
+  0 o cancelar: volver. Salir: guardar y cerrar.
+  Lugares: G404, G405, G406, G407, Laboratorio 1, Pasillo, Entrada
+  Las 5 aulas son las mismas del menú de asignación.
+  Entrada y Pasillo son solo puntos de paso.
+  Mapa (distancias en metros):
+
+           [G404]------- 25 -------[G405]------- 60 -------[G406]
+              |                       |                       |
+              | 40 m                  | 20 m                  | 30 m
+              |                       |                       |
+       [Laboratorio 1]---- 30 ----[Pasillo]------ 25 ------[G407]
+              |                       |                       |
+              |                       | 35 m                  |
+              |                       |                       |
+              +------- 80 --------[Entrada]-------- 50 -------+
+
+  Origen: ENTRADA
+  Destino: g404
+
+  Origen y destino: Entrada a G404
+  Leyenda: [*] ruta mínima · [o] ruta alternativa · [@] tramo compartido
+  Mapa (distancias en metros):
+
+           [G404]******* 25 *******[G405]------- 60 -------[G406]
+              o                       *                       |
+              o 40 m                  * 20 m                  | 30 m
+              o                       *                       |
+       [Laboratorio 1]oooo 30 oooo[Pasillo]------ 25 ------[G407]
+              |                       @                       |
+              |                       @ 35 m                  |
+              |                       @                       |
+              +------- 80 --------[Entrada]-------- 50 -------+
+
+  Conexiones (doble sentido, metros):
+   [*] G404          <-- 25 m --> G405
+   [o] G404          <-- 40 m --> Laboratorio 1
+   [*] G405          <-- 20 m --> Pasillo
+   [o] Laboratorio 1 <-- 30 m --> Pasillo
+   [@] Pasillo       <-- 35 m --> Entrada
+  [*] Ruta mínima (Dijkstra): Entrada -> Pasillo -> G405 -> G404
+      Total: 35 + 20 + 25 = 80 m
+  [o] Ruta alternativa: Entrada -> Pasillo -> Laboratorio 1 -> G404
+      Total: 35 + 30 + 40 = 105 m
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 0
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 18/12/2026 10:00:00 (Viernes)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 0
+
+  Datos guardados en datos_demo.txt. Hasta luego.

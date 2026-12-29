@@ -1,0 +1,73 @@
+bin/reloj ev/09tabla.txt 21 130000
+Entradas
+4
+2
+21/12/2026
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 21/12/2026 13:00:00 (Lunes)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción:   0 o cancelar: volver. Salir: guardar y cerrar.
+  Fecha de consulta (dd/mm/aaaa) (Enter = hoy): 
+  Asistencia del 21/12/2026 (Lunes)
+------------------------------------------------------------------
+  Clases programadas y asistencia registrada
+  Franja       Cédula      NRC    Entrada   Salida    Situación
+  ------------------------------------------------------------------
+  07:00-09:00  1700000027  32500  -         -         Sin registro
+    Fernando Solis · Estructura de Datos · Aula: G404
+  ------------------------------------------------------------------
+  09:00-11:00  1700000027  32501  -         -         Sin registro
+    Fernando Solis · Estructura de Datos · Aula: G405
+  Clases programadas: 2 | Marcaciones: 0
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 21/12/2026 13:00:00 (Lunes)
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/09tabla.txt. Hasta luego.

@@ -1,0 +1,130 @@
+bin/asistencia ev/12.txt
+Entradas
+4
+5
+21/12/2026
+23/12/2026
+Estructura de Datos
+6
+0
+0
+Consola
+
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción:   0 o cancelar: volver. Salir: guardar y cerrar.
+  Desde dd/mm/aaaa:   Hasta dd/mm/aaaa:   Materia (Enter = todas): 
+  Asistencias del 21/12/2026 al 23/12/2026 | materia Estructura de Datos (árbol
+      B+ de orden 4)
+  Traza de la búsqueda (no es el dibujo del árbol, ver opción 6):
+   Nivel 0: raíz -> baja por el hijo 1 de 4
+   Hoja 1: 18/12/2026|1700000027|32500 18/12/2026|1700000027|32501
+       18/12/2026|1700000027|32503
+   Hoja 2: 21/12/2026|1700000027|32500 21/12/2026|1700000027|32501
+       21/12/2026|1700000027|32502
+   Hoja 3: 22/12/2026|1700000027|32502 23/12/2026|1700000027|32500
+       23/12/2026|1700000027|32501
+   Hoja 4: 23/12/2026|1700000027|32502 24/12/2026|1700000027|32502
+  Fecha      Cédula     Docente     NRC   Materia     Entrada  Salida   Estado
+  ------------------------------------------------------------------------------
+  21/12/2026 1700000027 Fernando    32500 Estructura  09:00:00 10:55:00 Completa
+                        Solis             de Datos                      
+  21/12/2026 1700000027 Fernando    32501 Estructura  07:00:00 08:55:00 Completa
+                        Solis             de Datos                      
+  23/12/2026 1700000027 Fernando    32500 Estructura  09:00:00 10:55:00 Completa
+                        Solis             de Datos                      
+  23/12/2026 1700000027 Fernando    32501 Estructura  07:00:00 08:55:00 Completa
+                        Solis             de Datos                      
+  Total de registros: 4
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+  Árbol B+ de orden 4 (estructura real del índice de asistencias)
+  Registros: 11 · Altura: 2 · Hojas: 4 · Nodos internos: 1
+  Cada clave Kn es una asistencia (fecha, cédula y NRC); ver el detalle.
+  Separador = primera clave del hijo derecho.
+  Hojas: de 2 a 3 claves. Nodos internos: de 2 a 4 hijos.
+
+  [Nivel 0] [Raíz] separadores: K04 | K07 | K10
+   +-- [Nivel 1] Hoja 1: K01 K02 K03   --> Hoja 2
+   +-- [Nivel 1] Hoja 2: K04 K05 K06   --> Hoja 3
+   +-- [Nivel 1] Hoja 3: K07 K08 K09   --> Hoja 4
+   +-- [Nivel 1] Hoja 4: K10 K11   --> fin
+
+  Enlaces entre hojas: Hoja 1 -> Hoja 2 -> Hoja 3 -> Hoja 4 -> fin
+
+  Detalle de claves:
+   K01  18/12/2026  1700000027  NRC 32500  Estructura de Datos
+   K02  18/12/2026  1700000027  NRC 32501  Estructura de Datos
+   K03  18/12/2026  1700000027  NRC 32503  Fundamentos de Programacion
+   K04  21/12/2026  1700000027  NRC 32500  Estructura de Datos
+   K05  21/12/2026  1700000027  NRC 32501  Estructura de Datos
+   K06  21/12/2026  1700000027  NRC 32502  Poo
+   K07  22/12/2026  1700000027  NRC 32502  Poo
+   K08  23/12/2026  1700000027  NRC 32500  Estructura de Datos
+   K09  23/12/2026  1700000027  NRC 32501  Estructura de Datos
+   K10  23/12/2026  1700000027  NRC 32502  Poo
+   K11  24/12/2026  1700000027  NRC 32502  Poo
+
+------------------------------------------------------------------
+   Consultas y rutas
+------------------------------------------------------------------
+   1. Docente y horario semanal por cédula
+   2. Clases y asistencia por fecha
+   3. Feriados nacionales entre dos fechas
+   4. Clases por fecha y hora de inicio
+   5. Asistencias por materia y fechas (árbol B+)
+   6. Ver estructura del árbol B+
+   7. Mapa y ruta más corta entre dos lugares
+   8. Próxima clase de un NRC
+   0. Volver
+   9. Guardar y salir del sistema
+Seleccione una opción: 
+------------------------------------------------------------------
+   Asistencia docente
+   Fecha y hora: 20/12/2026 20:56:19 (Domingo)
+   Aviso: El domingo 20/12/2026 es fin de semana. No hay clases.
+------------------------------------------------------------------
+   1. Docentes, NRC y horarios
+   2. Registrar entrada o salida
+   3. Listados
+   4. Consultas y rutas
+   0. Guardar y salir
+------------------------------------------------------------------
+Seleccione una opción: 
+  Datos guardados en ev/12.txt. Hasta luego.
